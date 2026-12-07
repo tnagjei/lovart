@@ -5175,112 +5175,144 @@
     },
     "lovart_image_to_image_page": {
         "seo": {
-            "title": "Image to Image | Lovart AI Design Platform",
-            "description": "Use Lovart's image-to-image and style transfer tools to modify and reimagine existing design assets with infinite inspiration.",
+            "title": "Lovart Image-to-Image: Style Transfer Guide & Access",
+            "description": "Independent Lovart Image-to-Image guide: how reference upload and style transfer work, export options, free trial checks, and verified links to Lovart AI.",
             "keywords": ""
         },
         "hero": {
-            "title": "Lovart Image-to-Image Tool: Create Stunning Visuals",
-            "desc": "Use Lovart's image-to-image and style transfer tools to modify and reimagine existing design assets with infinite inspiration."
+            "title": "Lovart Image-to-Image: How It Works and How to Try It",
+            "desc": "Lovart Image-to-Image lets designers upload an existing visual reference to restyle, recolor, or iterate layouts on the official Lovart AI canvas without redrawing from scratch. This independent guide on lovart.info explains the confirmed four-step workflow, common design use cases, and how to verify current credit or free-trial access on lovart.ai before starting."
         },
-        "overview": {
-            "title": "What Is Image-to-Image Tool?",
-            "desc": "Lovart offers powerful Image to Image features to enhance your workflow.",
-            "cards": [
-                {
-                    "title": "Fast & Smart",
-                    "desc": "Experience rapid generation and editing."
-                },
-                {
-                    "title": "High Quality",
-                    "desc": "Professional-grade high-resolution results."
-                },
-                {
-                    "title": "Easy to Use",
-                    "desc": "No technical skills required."
-                },
-                {
-                    "title": "Seamless Integration",
-                    "desc": "Apply directly to your Lovart designs."
-                }
-            ]
+        "comparison": {
+            "title": "Lovart Image-to-Image vs. text-to-image",
+            "p1": "Lovart Image-to-Image begins with a file you already have; a text-to-image workflow begins with a sentence and no reference. That difference decides the job. When a layout, a product shot or a brand asset exists and only its style, palette or finish should change, an image-to-image pass keeps the structure you already built. When nothing exists yet, a prompt is faster than inventing a reference first.",
+            "p2": "It follows the broad composition of your reference, not every pixel. How close it gets depends on reference quality and prompt specificity, which is why the tips below matter more than any single setting.",
+            "headers": [
+                "What you bring",
+                "Best for",
+                "What you control"
+            ],
+            "rows": [
+                [
+                    "A reference image plus a change prompt",
+                    "Restyling an existing asset, recoloring, iterating a layout",
+                    "Composition and subject stay close to the reference"
+                ],
+                [
+                    "A text prompt only",
+                    "New visuals from scratch, moodboards, early concepts",
+                    "Everything comes out of the prompt"
+                ]
+            ],
+            "link_before": "The ",
+            "link_text": "Lovart AI Image Generator",
+            "link_href": "/lovart-ai-image-generator",
+            "link_after": " page on this site covers the prompt-first route in more detail, including the steps and the kinds of prompts that work."
         },
-        "how_it_works": {
-            "title": "How Image-to-Image Tool Works",
-            "steps": [
-                {
-                    "label": "Step 1",
-                    "title": "Get Ready",
-                    "desc": "Open your Lovart canvas."
-                },
-                {
-                    "label": "Step 2",
-                    "title": "Select Element",
-                    "desc": "Select the target element or enter your prompt."
-                },
-                {
-                    "label": "Step 3",
-                    "title": "Generate",
-                    "desc": "Click generate and let AI do the work."
-                },
-                {
-                    "label": "Step 4",
-                    "title": "Export",
-                    "desc": "Download or apply to your current project."
-                }
-            ]
-        },
-        "use_cases": {
-            "title": "Image-to-Image Tool Use Cases",
+        "workflow": {
+            "title": "The four-step workflow on the canvas",
+            "intro": "Lovart Image-to-Image runs in the same canvas as the rest of the workspace, so an edit stays in the project instead of becoming a separate file.",
             "items": [
                 {
-                    "title": "Social Media",
-                    "desc": "Create engaging content instantly."
+                    "lead": "Get ready.",
+                    "desc": "Load the asset you want to change and duplicate it first; keeping the original one click away is the cheapest insurance in any edit job."
                 },
                 {
-                    "title": "Marketing Assets",
-                    "desc": "Fast turnaround for campaign visuals."
+                    "lead": "Select the element.",
+                    "desc": "Select the element to restyle, or describe the change in the prompt box, depending on how surgical the edit is."
                 },
                 {
-                    "title": "Concept Design",
-                    "desc": "Validate creative ideas rapidly."
+                    "lead": "Generate and review.",
+                    "desc": "Compare the result with the original at the same zoom. Change one variable per pass — style, then palette, then finish — so you can tell what caused the improvement."
                 },
                 {
-                    "title": "E-commerce",
-                    "desc": "Enhance product imagery effortlessly."
+                    "lead": "Export or apply.",
+                    "desc": "Download the result or push it into the project, and keep the before/after pair. Clients ask for it, and so does your memory two weeks later."
+                }
+            ]
+        },
+        "tips": {
+            "title": "Prompt and reference tips for cleaner restyling",
+            "intro": "Lovart Image-to-Image restyles a sharp, single-subject reference far better than a busy, compressed screenshot, and most disappointing results trace back to the upload rather than the prompt.",
+            "items": [
+                "Use the largest original you have. A clean PNG export beats a chat-app screenshot that has already been saved twice.",
+                "Crop to the subject and leave some empty space; a reference that is ninety percent interface gives the model very little to work with.",
+                "Say what must stay, not only what must change. \"Keep the layout and both figures, change only the palette to warm neutrals\" holds the frame far better than \"make it better\".",
+                "Name the style in plain words — editorial, flat vector, soft 3D render — instead of a studio name the model has to interpret.",
+                "Avoid long lettering. Type is the first thing to break in a restyle, and rebuilding it in the canvas beats re-rolling the pass."
+            ]
+        },
+        "verify": {
+            "title": "How to verify access, credits, and commercial terms",
+            "p1": "Lovart Image-to-Image credits, plan limits and licence terms only make sense against your own account page at lovart.ai, because quotas change and this page does not republish them as numbers.",
+            "p2_before_free": "Open the credits or billing area and read the limits your plan actually lists. If the output goes into client work or a paid product, read the terms page on lovart.ai as well, and keep a screenshot of what your account showed that day — that is the version that applies to your project. The ",
+            "free_text": "Lovart Free Trial Guide",
+            "free_href": "/lovart-free",
+            "p2_between": " covers what is confirmed publicly, and ",
+            "pricing_text": "Lovart Pricing & Plans",
+            "pricing_href": "/lovart-pricing",
+            "p2_after": " explains how the tiers are structured; both send you back to the official pages for the numbers themselves."
+        },
+        "project_fit": {
+            "title": "Where image-to-image fits in a real project",
+            "intro": "Lovart Image-to-Image earns its place mid-project, when the shape is agreed but the surface is not.",
+            "items": [
+                {
+                    "lead": "Social variants.",
+                    "desc": "Keep one approved layout and restyle it per channel instead of rebuilding the grid for every size."
+                },
+                {
+                    "lead": "Campaign assets.",
+                    "desc": "Recolor a hero visual per market or season while the composition stays recognisable across the set."
+                },
+                {
+                    "lead": "Concept iteration.",
+                    "desc": "Run three style passes on the same reference and put them side by side; that reads better in a review than three paragraphs describing three styles."
+                },
+                {
+                    "lead": "Product imagery.",
+                    "desc": "Test lighting and background treatments on a clean product photo before anyone books a studio day."
                 }
             ]
         },
         "faq": {
-            "title": "Frequently Asked Questions",
+            "title": "FAQ",
             "items": [
                 {
-                    "q": "Is the Lovart Image-to-Image Tool free to use?",
-                    "a": "Lovart offers free credits. Paid plans are available for unlimited usage."
+                    "q": "What image should I prepare before uploading to Lovart Image-to-Image?",
+                    "a": "Use the largest original you have, ideally a PNG or a lightly compressed JPG, with one clear subject and some empty space around it. Check the upload dialog on lovart.ai for the formats and size limit your account accepts; those limits are set by the platform and can change."
                 },
                 {
-                    "q": "Can I use the results commercially?",
-                    "a": "Paid plans generally include commercial rights. Please check official terms."
+                    "q": "How is Lovart Image-to-Image different from the Lovart AI Image Generator?",
+                    "a": "The generator starts from a text prompt and creates a new image. Image-to-image starts from a file you supply and restyles or adjusts it, so the existing composition survives the pass. Use the generator when nothing exists yet, and image-to-image when an asset needs a new look."
+                },
+                {
+                    "q": "How do I check free-trial access and commercial rights?",
+                    "a": "Sign in on lovart.ai, open the credits or billing area, and read your current plan and the licence terms there. Third-party pages, including this one, cannot see your account, so treat any quota number you read elsewhere as something to verify rather than a promise."
                 }
-            ]
+            ],
+            "closing_before": "Start on lovart.ai when you are ready, or read the ",
+            "closing_link_text": "Lovart Free Trial Guide",
+            "closing_link_href": "/lovart-free",
+            "closing_after": " first if you want to check access before spending anything. The two cards below cover the neighbouring tools: prompt-first generation, and stills turned into video."
         },
         "cta": {
-            "title": "Ready to Experience?",
-            "desc": "Join thousands of designers leveraging powerful AI tools.",
             "button": "Start Using Image-to-Image Tool"
         },
         "related": {
-            "title": "Explore More Lovart AI Tools",
+            "title": "Explore more Lovart AI tools",
             "items": [
                 {
-                    "title": "AI Image Generator",
-                    "desc": "Generate high-quality images from text",
-                    "link_text": "Learn More →"
+                    "href": "/lovart-ai-image-generator",
+                    "title": "Lovart AI Image Generator",
+                    "desc": "Start from a text prompt when no asset exists yet",
+                    "link_text": "Explore image generation →"
                 },
                 {
-                    "title": "Brand Kit",
-                    "desc": "Consistent design across all assets",
-                    "link_text": "Try Brand Kit →"
+                    "href": "/lovart-ai-video",
+                    "title": "Lovart AI Video Generator",
+                    "desc": "Take approved stills into motion",
+                    "link_text": "Explore AI video →"
                 }
             ]
         },

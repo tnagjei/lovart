@@ -29,19 +29,145 @@
         <section class="bg-gradient-to-br from-primary to-secondary text-white py-20 md:py-28">
             <div class="container mx-auto px-6 text-center">
                 <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= p.hero.title %></h1>
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto"><%= p.hero.desc %></p>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto leading-relaxed"><%= p.hero.desc %></p>
                 <a href="https://lovart.ai" target="_blank" rel="noopener noreferrer"
-                    class="bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
+                    class="inline-block bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
                     <%= p.cta.button %>
                 </a>
             </div>
         </section>
 
         <!-- Disclaimer -->
-        <div class="bg-amber-50 border-b border-amber-200 py-2 text-center text-xs text-amber-700">
+        <div class="bg-amber-50 border-b border-amber-200 py-2 px-4 text-center text-xs text-amber-700">
             <%= p.disclaimer %>
         </div>
 
+        <% if (lang === 'en') { %>
+        <!-- Comparison: Image-to-Image vs. text-to-image -->
+        <section class="py-14 md:py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-5"><%= p.comparison.title %></h2>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-4"><%= p.comparison.p1 %></p>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-6"><%= p.comparison.p2 %></p>
+                <div class="overflow-x-auto rounded-xl border border-gray-200 mb-6">
+                    <table class="w-full bg-white text-left text-sm md:text-base">
+                        <thead class="bg-neutral-light text-neutral-dark">
+                            <tr>
+                                <% p.comparison.headers.forEach(function(header) { %>
+                                <th class="p-4 font-semibold border-b border-gray-200"><%= header %></th>
+                                <% }); %>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-neutral">
+                            <% p.comparison.rows.forEach(function(row) { %>
+                            <tr>
+                                <td class="p-4 font-semibold text-neutral-dark"><%= row[0] %></td>
+                                <td class="p-4"><%= row[1] %></td>
+                                <td class="p-4"><%= row[2] %></td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-neutral text-base leading-relaxed">
+                    <%= p.comparison.link_before %><a href="<%= link(p.comparison.link_href) %>" class="text-primary font-semibold hover:underline"><%= p.comparison.link_text %></a><%= p.comparison.link_after %>
+                </p>
+            </div>
+        </section>
+
+        <!-- Four-step workflow on the canvas -->
+        <section class="py-14 md:py-20 bg-neutral-light">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.workflow.title %></h2>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-6"><%= p.workflow.intro %></p>
+                <ul class="space-y-4">
+                    <% p.workflow.items.forEach(function(step) { %>
+                    <li class="bg-white rounded-xl p-5 border border-gray-200 shadow-sm text-neutral leading-relaxed">
+                        <strong class="text-neutral-dark"><%= step.lead %></strong> <%= step.desc %>
+                    </li>
+                    <% }); %>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Prompt and reference tips -->
+        <section class="py-14 md:py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.tips.title %></h2>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-6"><%= p.tips.intro %></p>
+                <ul class="list-disc pl-6 space-y-3 text-neutral text-base leading-relaxed">
+                    <% p.tips.items.forEach(function(tip) { %>
+                    <li><%= tip %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Verify access, credits, and commercial terms -->
+        <section class="py-14 md:py-20 bg-neutral-light">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.verify.title %></h2>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-4"><%= p.verify.p1 %></p>
+                <p class="text-neutral text-base leading-relaxed">
+                    <%= p.verify.p2_before_free %><a href="<%= link(p.verify.free_href) %>" class="text-primary font-semibold hover:underline"><%= p.verify.free_text %></a><%= p.verify.p2_between %><a href="<%= link(p.verify.pricing_href) %>" class="text-primary font-semibold hover:underline"><%= p.verify.pricing_text %></a><%= p.verify.p2_after %>
+                </p>
+            </div>
+        </section>
+
+        <!-- Where image-to-image fits in a real project -->
+        <section class="py-14 md:py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.project_fit.title %></h2>
+                <p class="text-neutral text-base md:text-lg leading-relaxed mb-6"><%= p.project_fit.intro %></p>
+                <ul class="grid md:grid-cols-2 gap-5">
+                    <% p.project_fit.items.forEach(function(item) { %>
+                    <li class="bg-neutral-light rounded-xl p-5 border border-gray-200 text-neutral leading-relaxed">
+                        <strong class="text-neutral-dark"><%= item.lead %></strong> <%= item.desc %>
+                    </li>
+                    <% }); %>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <% if (p.faq && p.faq.items) { %>
+        <section class="py-14 md:py-20 bg-neutral-light">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-8"><%= p.faq.title %></h2>
+                <div class="space-y-5">
+                    <% p.faq.items.forEach(function(item) { %>
+                    <article class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <h3 class="text-lg font-semibold text-neutral-dark mb-2"><%= item.q %></h3>
+                        <p class="text-neutral leading-relaxed"><%= item.a %></p>
+                    </article>
+                    <% }); %>
+                </div>
+                <p class="text-neutral text-base leading-relaxed mt-8">
+                    <%= p.faq.closing_before %><a href="<%= link(p.faq.closing_link_href) %>" class="text-primary font-semibold hover:underline"><%= p.faq.closing_link_text %></a><%= p.faq.closing_after %>
+                </p>
+            </div>
+        </section>
+        <% } %>
+
+        <!-- Related Resources -->
+        <% if (p.related && p.related.items) { %>
+        <section class="py-14 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-2xl font-bold text-neutral-dark mb-8 text-center"><%= p.related.title %></h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <% p.related.items.forEach(function(item) { %>
+                    <a href="<%= link(item.href) %>"
+                        class="block p-6 rounded-xl border border-gray-200 hover:shadow-md hover:border-primary/40 transition-all text-left">
+                        <h3 class="text-lg font-semibold text-neutral-dark mb-2"><%= item.title %></h3>
+                        <p class="text-sm text-neutral mb-3"><%= item.desc %></p>
+                        <span class="text-primary text-sm font-semibold"><%= item.link_text %></span>
+                    </a>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+        <% } %>
+        <% } else { %>
         <!-- Overview -->
         <% if (p.overview && p.overview.cards) { %>
         <section class="py-14 md:py-20 bg-white section-animate">
@@ -137,7 +263,7 @@
                 <div class="grid md:grid-cols-4 gap-6">
                     <% const relatedLinks = ['lovart-ai-logo-design', 'lovart-gpt-4o-image', 'lovart-3d-image-generator', 'lovart-design-features']; %>
                     <% p.related.items.forEach(function(item, i) { %>
-                    <a href="<%= link(relatedLinks[i]) %>"
+                    <a href="<%= link(item.href || relatedLinks[i]) %>"
                         class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
                         <h3 class="font-semibold mb-1"><%= item.title %></h3>
                         <p class="text-xs text-neutral mb-2"><%= item.desc %></p>
@@ -148,23 +274,27 @@
             </div>
         </section>
         <% } %>
+        <% } %>
     </main>
     <%- include('partials/footer') %>
     <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const currentYearEl = document.getElementById('currentYear');
+        if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         if (mobileMenuButton && mobileMenu) {
             mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
         const sections = document.querySelectorAll('.section-animate');
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-            }, { threshold: 0.1 });
-            sections.forEach(section => observer.observe(section));
-        } else {
-            sections.forEach(section => section.classList.add('is-visible'));
+        if (sections.length) {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+                }, { threshold: 0.1 });
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('is-visible'));
+            }
         }
     </script>
 </body>
