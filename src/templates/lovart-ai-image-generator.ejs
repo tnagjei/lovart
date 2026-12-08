@@ -29,26 +29,31 @@
         <section class="bg-gradient-to-br from-primary to-secondary text-white py-20 md:py-28">
             <div class="container mx-auto px-6 text-center">
                 <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= p.hero.title %></h1>
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto"><%= p.hero.desc %></p>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto leading-relaxed"><%= p.hero.desc %></p>
                 <a href="https://lovart.ai" target="_blank" rel="noopener noreferrer"
-                    class="bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
+                    class="inline-block bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
                     <%= p.cta.button %>
                 </a>
             </div>
         </section>
 
         <!-- Disclaimer -->
-        <div class="bg-amber-50 border-b border-amber-200 py-2 text-center text-xs text-amber-700">
+        <div class="bg-amber-50 border-b border-amber-200 py-2 px-4 text-center text-xs text-amber-700">
             <%= p.disclaimer %>
         </div>
 
         <!-- Overview -->
         <% if (p.overview && p.overview.cards) { %>
-        <section class="py-14 md:py-20 bg-white section-animate">
+        <section class="py-14 md:py-20 bg-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto text-center mb-10">
                     <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.overview.title %></h2>
                     <p class="text-neutral text-lg"><%= p.overview.desc %></p>
+                    <% if (lang === 'en' && p.overview.link_href) { %>
+                    <p class="text-neutral text-base mt-4">
+                        <%= p.overview.link_before %><a href="<%= link(p.overview.link_href) %>" class="text-primary font-semibold hover:underline"><%= p.overview.link_text %></a><%= p.overview.link_after %>
+                    </p>
+                    <% } %>
                 </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <% p.overview.cards.forEach(function(card) { %>
@@ -64,10 +69,18 @@
 
         <!-- How It Works -->
         <% if (p.how_it_works && p.how_it_works.steps) { %>
-        <section class="py-16 md:py-24 bg-neutral-light section-animate">
+        <section class="py-16 md:py-24 bg-neutral-light<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto text-center mb-12">
                     <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.how_it_works.title %></h2>
+                    <% if (lang === 'en' && p.how_it_works.desc) { %>
+                    <p class="text-neutral text-lg"><%= p.how_it_works.desc %></p>
+                    <% } %>
+                    <% if (lang === 'en' && p.how_it_works.link_href) { %>
+                    <p class="text-neutral text-base mt-3">
+                        <%= p.how_it_works.link_before %><a href="<%= link(p.how_it_works.link_href) %>" class="text-primary font-semibold hover:underline"><%= p.how_it_works.link_text %></a><%= p.how_it_works.link_after %>
+                    </p>
+                    <% } %>
                 </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <% p.how_it_works.steps.forEach(function(step) { %>
@@ -84,9 +97,14 @@
 
         <!-- Use Cases -->
         <% if (p.use_cases && p.use_cases.items) { %>
-        <section class="py-16 md:py-20 bg-white section-animate">
+        <section class="py-16 md:py-20 bg-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6">
-                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-10 text-center"><%= p.use_cases.title %></h2>
+                <div class="max-w-4xl mx-auto text-center mb-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.use_cases.title %></h2>
+                    <% if (lang === 'en' && p.use_cases.desc) { %>
+                    <p class="text-neutral text-lg"><%= p.use_cases.desc %></p>
+                    <% } %>
+                </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <% p.use_cases.items.forEach(function(item) { %>
                     <article class="bg-neutral-light rounded-xl p-6">
@@ -100,7 +118,7 @@
         <% } %>
 
 
-        <section id="ai-design-generator-free-online" class="py-16 md:py-20 bg-white section-animate">
+        <section id="ai-design-generator-free-online" class="py-16 md:py-20 bg-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 max-w-5xl">
                 <p class="text-sm uppercase tracking-wide text-primary font-semibold mb-3 text-center">Merged keyword section</p>
                 <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-6 text-center">AI Design Generator Free Online: Where Lovart Fits</h2>
@@ -136,7 +154,7 @@
 
         <!-- FAQ -->
         <% if (p.faq && p.faq.items) { %>
-        <section class="py-16 md:py-20 bg-neutral-light section-animate">
+        <section class="py-16 md:py-20 bg-neutral-light<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 max-w-4xl">
                 <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-8 text-center"><%= p.faq.title %></h2>
                 <div class="space-y-6">
@@ -152,12 +170,12 @@
         <% } %>
 
         <!-- CTA -->
-        <section class="py-16 md:py-24 bg-gradient-to-br from-primary to-secondary text-white section-animate">
+        <section class="py-16 md:py-24 bg-gradient-to-br from-primary to-secondary text-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6"><%= p.cta.title %></h2>
                 <p class="text-lg mb-8 max-w-xl mx-auto opacity-90"><%= p.cta.desc %></p>
                 <a href="https://lovart.ai" target="_blank" rel="noopener noreferrer"
-                    class="bg-white text-primary px-10 py-4 rounded-md hover:bg-neutral-light transition-colors text-lg font-medium">
+                    class="inline-block bg-white text-primary px-10 py-4 rounded-md hover:bg-neutral-light transition-colors text-lg font-medium">
                     <%= p.cta.button %>
                 </a>
             </div>
@@ -185,20 +203,23 @@
     </main>
     <%- include('partials/footer') %>
     <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const currentYearEl = document.getElementById('currentYear');
+        if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         if (mobileMenuButton && mobileMenu) {
             mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
         const sections = document.querySelectorAll('.section-animate');
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-            }, { threshold: 0.1 });
-            sections.forEach(section => observer.observe(section));
-        } else {
-            sections.forEach(section => section.classList.add('is-visible'));
+        if (sections.length) {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+                }, { threshold: 0.1 });
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('is-visible'));
+            }
         }
     </script>
 </body>

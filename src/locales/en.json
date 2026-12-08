@@ -4490,87 +4490,97 @@
     },
     "ai_image_generator_page": {
         "seo": {
-            "title": "Lovart AI Image Generator: Prompts, Features & Access",
-            "description": "Explore Lovart AI image generation for brand assets, product visuals and campaign concepts. See prompt examples, workflow limits and how to verify access.",
+            "title": "Lovart AI Image Generator: Free Prompts, Limits & Access",
+            "description": "Independent Lovart AI image generator guide: prompt templates, style modes, credit limits, and how to verify free access on lovart.ai.",
             "keywords": ""
         },
         "hero": {
-            "title": "Lovart AI Image Generator: Prompts, Features and Access",
-            "desc": "Explore what Lovart's image generation workflow can create, which prompts to test, and how to verify current account access before relying on the result."
+            "title": "Lovart AI Image Generator: Prompts, Limits & Free Access",
+            "desc": "Lovart AI Image Generator creates brand visuals, product mockups, and campaign concepts from text prompts on lovart.ai. This independent guide on lovart.info gives ready-to-test prompt patterns, explains resolution and batch limits, and shows how to confirm free-trial credits before starting."
         },
         "overview": {
             "title": "What Is an AI Image Generator?",
-            "desc": "An AI image generator uses machine learning models to create images from text descriptions. Lovart leverages advanced diffusion models to produce high-resolution, photorealistic, and artistic visuals on demand.",
+            "desc": "Lovart AI Image Generator turns structured text prompts into brand visuals, product mockups, and campaign concepts inside a single design canvas on lovart.ai. Unlike standalone prompt boxes, Lovart AI Image Generator pairs text-to-image output with layout iteration.",
+            "link_before": "If you already have an existing photo, sketch, or brand asset to restyle instead of starting from text, see our ",
+            "link_href": "lovart-image-to-image",
+            "link_text": "Lovart Image-to-Image",
+            "link_after": " guide.",
             "cards": [
                 {
                     "title": "Text-to-Image",
-                    "desc": "Describe what you want in plain language and Lovart AI generates matching visuals instantly."
+                    "desc": "Describe what you want in plain language and Lovart AI Image Generator produces matching visuals on the canvas."
                 },
                 {
                     "title": "Multiple Styles",
-                    "desc": "Choose from photorealistic, illustration, 3D render, or artistic styles to match your project needs."
+                    "desc": "Choose from photorealistic, illustration, 3D render, or editorial styles to match your project direction."
                 },
                 {
-                    "title": "High Resolution",
-                    "desc": "Generate images up to 4K resolution suitable for print, web, and social media."
+                    "title": "Resolution & Export Limits",
+                    "desc": "Export web, social, and print visuals according to the output resolution and format limits shown in your active lovart.ai account."
                 },
                 {
                     "title": "Batch Generation",
-                    "desc": "Create multiple variations of the same prompt to find the perfect visual quickly."
+                    "desc": "Generate prompt variations to compare lighting, framing, and layout options before exporting."
                 }
             ]
         },
         "how_it_works": {
             "title": "How Lovart AI Image Generation Works",
+            "desc": "Lovart AI Image Generator runs in four steps: write a structured brief prompt, select a visual style, refine variations on the canvas, and export assets within your account's current credit and resolution limits.",
+            "link_before": "Before running a full batch, check our ",
+            "link_href": "lovart-free",
+            "link_text": "Lovart Free Trial",
+            "link_after": " guide to verify current free-access availability and trial credit rules on lovart.ai.",
             "steps": [
                 {
                     "label": "Step 1",
                     "title": "Enter Your Prompt",
-                    "desc": "Type a detailed description of the image you want—include style, mood, colors, and subject matter."
+                    "desc": "Type a detailed description of the image you want—include subject, lighting, composition, colors, and target crop."
                 },
                 {
                     "label": "Step 2",
                     "title": "Choose Your Style",
-                    "desc": "Select from photorealistic, illustration, concept art, or other visual styles."
+                    "desc": "Select from photorealistic, illustration, concept art, or other visual styles available on the canvas."
                 },
                 {
                     "label": "Step 3",
                     "title": "Generate & Refine",
-                    "desc": "Lovart AI generates your image. Adjust the prompt or settings to refine until perfect."
+                    "desc": "Review the generated variations and adjust prompt constraints or layout details until the direction fits your brief."
                 },
                 {
                     "label": "Step 4",
                     "title": "Export & Use",
-                    "desc": "Download your image in PNG, JPG, or WebP format for use in any project."
+                    "desc": "Download your finished visual in the export format supported by your current lovart.ai plan."
                 }
             ]
         },
         "use_cases": {
             "title": "AI Image Generator Use Cases",
+            "desc": "Lovart AI Image Generator works best when teams need coordinated visuals across social posts, marketing banners, product mockups, and brand concept boards rather than isolated one-off images.",
             "items": [
                 {
                     "title": "Social Media Content",
-                    "desc": "Create eye-catching images for Instagram, Twitter, LinkedIn, and other platforms instantly."
+                    "desc": "Create coordinated campaign visuals for Instagram, X, LinkedIn, and short-form social feeds."
                 },
                 {
                     "title": "Marketing Materials",
-                    "desc": "Generate banners, ads, and campaign visuals without hiring a photographer."
+                    "desc": "Draft ad banners, launch graphics, and campaign concepts rapidly before committing production budget."
                 },
                 {
                     "title": "Product Mockups",
-                    "desc": "Visualize product concepts before investing in physical prototypes or professional photography."
+                    "desc": "Visualize packaging and product staging concepts before physical prototypes or studio shoots."
                 },
                 {
                     "title": "Blog & Editorial",
-                    "desc": "Illustrate articles and blog posts with unique AI-generated images that match your content."
+                    "desc": "Illustrate articles and guides with style-matched editorial artwork tailored to your topic."
                 },
                 {
                     "title": "Concept Art",
-                    "desc": "Explore creative directions and generate concept art for games, films, and design projects."
+                    "desc": "Explore visual directions and mood boards for campaigns, product launches, and creative briefs."
                 },
                 {
                     "title": "Brand Assets",
-                    "desc": "Build a consistent visual identity with AI-generated brand imagery and style-matched assets."
+                    "desc": "Build a consistent visual direction across related campaign deliverables on one canvas."
                 }
             ]
         },
@@ -4579,29 +4589,29 @@
             "items": [
                 {
                     "q": "What is an AI image generator?",
-                    "a": "An AI image generator is a tool that uses artificial intelligence—specifically diffusion models or similar architectures—to create images from text descriptions. Lovart's AI image generator allows you to describe what you want and instantly produces matching visuals."
+                    "a": "An AI image generator uses machine learning models to turn text descriptions into visual assets. Lovart AI Image Generator pairs text-to-image generation with a broader design canvas so generated visuals can be refined alongside related campaign assets."
                 },
                 {
                     "q": "Is Lovart's AI image generator free to use?",
-                    "a": "Lovart offers free credits to get started with AI image generation. For unlimited generation and higher resolution outputs, paid plans are available. Visit the Lovart pricing page for current plan details."
+                    "a": "Free-trial access and credit allowances depend on current lovart.ai account terms and may change over time. Check the official lovart.ai pricing and account screens for active credit limits, resolution tiers, and paid plan options before starting a batch."
                 },
                 {
                     "q": "What image styles does Lovart support?",
-                    "a": "Lovart supports multiple styles including photorealistic, illustration, concept art, 3D render, anime, and more. You can specify your preferred style directly in the prompt or use style presets."
+                    "a": "Lovart supports multiple visual directions including photorealistic, illustration, concept art, 3D render, and editorial styles. Specify the style, lighting, and framing directly in your prompt or test the style options shown in your workspace."
                 },
                 {
                     "q": "Can I use Lovart AI images commercially?",
-                    "a": "Images generated with Lovart can generally be used for commercial purposes under Lovart's terms of service. Always review the official Lovart terms to confirm current licensing terms before commercial use."
+                    "a": "Commercial usage rights depend on the current terms of service and active plan on lovart.ai. Always review the official Lovart terms before publishing client deliverables or paid advertising assets."
                 },
                 {
                     "q": "How is Lovart different from other AI image generators?",
-                    "a": "Lovart combines AI image generation with a full design platform, allowing you to generate images and immediately use them in design projects, presentations, and brand materials—all in one workspace."
+                    "a": "Lovart combines AI image generation with a multi-asset design workspace, helping teams keep related product mockups, social crops, and campaign concepts aligned inside one canvas."
                 }
             ]
         },
         "cta": {
-            "title": "Start Generating AI Images with Lovart",
-            "desc": "Join thousands of creators using Lovart AI to produce stunning visuals. No design experience required.",
+            "title": "Verify Lovart AI Image Access on lovart.ai",
+            "desc": "Open the official Lovart AI workspace to test prompts, check current credit limits, and confirm export terms for your account.",
             "button": "Try Lovart AI Image Generator"
         },
         "related": {
@@ -5062,79 +5072,82 @@
     },
     "lovart_ai_video_page": {
         "seo": {
-            "title": "Lovart AI Video Generator: What It Does & How to Try It",
-            "description": "Independent guide to Lovart AI video: what the generator can make, real use cases, prompt tips and how to verify current access before trying it.",
+            "title": "Lovart AI Video Generator: Free Access, Prompts & Examples",
+            "description": "Independent Lovart AI video guide: how video generation works, prompt tips, export limits, and how to check free trial access on lovart.ai.",
             "keywords": ""
         },
         "hero": {
-            "title": "Lovart AI Video Generator: What It Does and How to Try It",
-            "desc": "See what Lovart's official video pages describe, which creative workflows suit the generator, and how to verify current access and export limits before trying it."
+            "title": "Lovart AI Video Generator: Prompts, Limits & Free Access",
+            "desc": "Lovart AI Video Generator turns text prompts or reference frames into short design clips inside the official Lovart AI canvas at lovart.ai. This independent guide on lovart.info shows the four-step video workflow, practical prompt templates, and how to check current free-trial credits and export limits before running a project."
         },
-        "overview": {
-            "title": "What Is AI Video Generator?",
-            "desc": "Lovart offers powerful AI Video features to enhance your workflow.",
-            "cards": [
-                {
-                    "title": "Fast & Smart",
-                    "desc": "Experience rapid generation and editing."
-                },
-                {
-                    "title": "High Quality",
-                    "desc": "Professional-grade high-resolution results."
-                },
-                {
-                    "title": "Easy to Use",
-                    "desc": "No technical skills required."
-                },
-                {
-                    "title": "Seamless Integration",
-                    "desc": "Apply directly to your Lovart designs."
-                }
-            ]
+        "guide_sections": {
+            "modes": {
+                "title": "Text-to-Video vs. Image-to-Video in Lovart",
+                "p1": "Lovart AI Video Generator uses text-to-video when you are drafting a new visual concept from a script, and image-to-video when you already have an approved product frame, poster, or key visual that needs controlled motion.",
+                "p2": "Choose text-to-video for early storyboard exploration, mood tests, and short social hooks where scene layout can still evolve. Choose image-to-video for brand campaigns, packaging reveals, and landing-page hero clips where preserving product geometry, brand colors, and lighting matters more than open-ended generation."
+            },
+            "prompts": {
+                "title": "Prompt Structure for Motion & Camera Control",
+                "p1": "A reliable Lovart AI Video Generator prompt follows one repeatable sequence: Subject + Action + Camera Movement + Lighting & Pace.",
+                "p2": "Name the focal subject and environment first, describe a single physical movement rather than competing actions, pick one camera move such as a slow push-in or gentle lateral pan, and finish with lighting and pacing cues. Example prompt: \"Matte ceramic coffee mug on a sunlit oak table, soft steam rising steadily, slow dolly-in camera movement, warm morning window light, clean commercial pacing.\""
+            },
+            "access": {
+                "title": "How to Verify Video Credits & Export Limits",
+                "p1": "Treat your live lovart.ai account dashboard as the sole source of truth for video credit costs, clip duration limits, watermark rules, and commercial export rights rather than relying on static third-party price claims.",
+                "p2_before_free": "Video model availability, trial allowances, and plan quotas can change across regions and tiers. Before committing to a campaign schedule, review our independent ",
+                "free_href": "lovart-free",
+                "free_text": "Lovart Free Trial Guide",
+                "p2_between": " to see how to check trial availability and our ",
+                "pricing_href": "lovart-pricing",
+                "pricing_text": "Lovart Pricing & Plans",
+                "p2_after": " checklist to confirm current billing and commercial terms on lovart.ai."
+            }
         },
         "how_it_works": {
             "title": "How AI Video Generator Works",
+            "desc": "Lovart AI Video Generator follows a four-step canvas workflow: open a workspace, enter a motion prompt or attach a reference frame, generate test clips, and export after verifying account limits.",
             "steps": [
                 {
                     "label": "Step 1",
                     "title": "Get Ready",
-                    "desc": "Open your Lovart canvas."
+                    "desc": "Open your Lovart canvas and decide whether you are starting from a text script or an approved still image."
                 },
                 {
                     "label": "Step 2",
                     "title": "Select Element",
-                    "desc": "Select the target element or enter your prompt."
+                    "desc": "Select your reference frame or enter a structured Subject + Action + Camera prompt."
                 },
                 {
                     "label": "Step 3",
                     "title": "Generate",
-                    "desc": "Click generate and let AI do the work."
+                    "desc": "Run a test clip and check motion stability, framing, and brand consistency before generating more variants."
                 },
                 {
                     "label": "Step 4",
                     "title": "Export",
-                    "desc": "Download or apply to your current project."
+                    "desc": "Verify resolution, aspect ratio, and watermark status in your active account, then download or apply to your project."
                 }
             ]
         },
         "use_cases": {
             "title": "AI Video Generator Use Cases",
+            "desc": "Creative teams use Lovart AI Video Generator mainly for short social ads, product reveal clips, concept pitch reels, and e-commerce visual motion tests.",
             "items": [
                 {
                     "title": "Social Media",
-                    "desc": "Create engaging content instantly."
+                    "desc": "Turn campaign stills or short hooks into vertical and square motion clips for social feeds."
                 },
                 {
                     "title": "Marketing Assets",
-                    "desc": "Fast turnaround for campaign visuals."
+                    "desc": "Prototype ad openings, hero loops, and launch teasers before booking a full video shoot."
                 },
                 {
                     "title": "Concept Design",
-                    "desc": "Validate creative ideas rapidly."
+                    "desc": "Test pacing, camera angles, and visual mood quickly during creative reviews."
                 },
                 {
                     "title": "E-commerce",
-                    "desc": "Enhance product imagery effortlessly."
+                    "desc": "Add subtle lighting shifts and camera motion to approved product frames for store listings."
                 }
             ]
         },
@@ -5143,31 +5156,33 @@
             "items": [
                 {
                     "q": "Is the Lovart AI Video Generator free to use?",
-                    "a": "Lovart offers free credits. Paid plans are available for unlimited usage."
+                    "a": "Free-trial availability, video credit costs, and plan limits depend on your current lovart.ai account and region. Verify live access rules inside lovart.ai before planning production clips."
                 },
                 {
                     "q": "Can I use the results commercially?",
-                    "a": "Paid plans generally include commercial rights. Please check official terms."
+                    "a": "Commercial export rights, watermark status, and model-specific terms depend on your active lovart.ai subscription and the current terms of service. Confirm those details on lovart.ai before running paid ads or delivering client work."
                 }
             ]
         },
         "cta": {
-            "title": "Ready to Experience?",
-            "desc": "Join thousands of designers leveraging powerful AI tools.",
+            "title": "Check Live Lovart AI Video Access",
+            "desc": "Visit the official lovart.ai platform to confirm available video models, trial credits, and export limits for your account.",
             "button": "Start Using AI Video Generator"
         },
         "related": {
             "title": "Explore More Lovart AI Tools",
             "items": [
                 {
-                    "title": "AI Image Generator",
-                    "desc": "Generate high-quality images from text",
-                    "link_text": "Learn More →"
+                    "href": "lovart-ai-image-generator",
+                    "title": "Lovart AI Image Generator",
+                    "desc": "Create brand visuals, product mockups, and key frames from text prompts before adding motion.",
+                    "link_text": "Lovart AI Image Generator"
                 },
                 {
-                    "title": "Brand Kit",
-                    "desc": "Consistent design across all assets",
-                    "link_text": "Try Brand Kit →"
+                    "href": "lovart-image-to-image",
+                    "title": "Lovart Image-to-Image",
+                    "desc": "Upload a reference visual to restyle, recolor, or align layouts before turning approved frames into video.",
+                    "link_text": "Lovart Image-to-Image"
                 }
             ]
         },

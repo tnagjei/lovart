@@ -29,21 +29,44 @@
         <section class="bg-gradient-to-br from-primary to-secondary text-white py-20 md:py-28">
             <div class="container mx-auto px-6 text-center">
                 <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= p.hero.title %></h1>
-                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto"><%= p.hero.desc %></p>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto leading-relaxed"><%= p.hero.desc %></p>
                 <a href="https://lovart.ai" target="_blank" rel="noopener noreferrer"
-                    class="bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
+                    class="inline-block bg-white text-primary px-8 py-3 rounded-md font-semibold hover:bg-neutral-light transition-colors">
                     <%= p.cta.button %>
                 </a>
             </div>
         </section>
 
         <!-- Disclaimer -->
-        <div class="bg-amber-50 border-b border-amber-200 py-2 text-center text-xs text-amber-700">
+        <div class="bg-amber-50 border-b border-amber-200 py-2 px-4 text-center text-xs text-amber-700">
             <%= p.disclaimer %>
         </div>
 
+        <% if (lang === 'en' && p.guide_sections) { %>
+        <!-- Guide Sections replacing boilerplate overview -->
+        <section class="py-14 md:py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl space-y-12">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.guide_sections.modes.title %></h2>
+                    <p class="text-neutral text-base md:text-lg leading-relaxed mb-4"><%= p.guide_sections.modes.p1 %></p>
+                    <p class="text-neutral text-base leading-relaxed"><%= p.guide_sections.modes.p2 %></p>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.guide_sections.prompts.title %></h2>
+                    <p class="text-neutral text-base md:text-lg leading-relaxed mb-4"><%= p.guide_sections.prompts.p1 %></p>
+                    <p class="text-neutral text-base leading-relaxed"><%= p.guide_sections.prompts.p2 %></p>
+                </div>
+                <div id="access">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.guide_sections.access.title %></h2>
+                    <p class="text-neutral text-base md:text-lg leading-relaxed mb-4"><%= p.guide_sections.access.p1 %></p>
+                    <p class="text-neutral text-base leading-relaxed">
+                        <%= p.guide_sections.access.p2_before_free %><a href="<%= link(p.guide_sections.access.free_href) %>" class="text-primary font-semibold hover:underline"><%= p.guide_sections.access.free_text %></a><%= p.guide_sections.access.p2_between %><a href="<%= link(p.guide_sections.access.pricing_href) %>" class="text-primary font-semibold hover:underline"><%= p.guide_sections.access.pricing_text %></a><%= p.guide_sections.access.p2_after %>
+                    </p>
+                </div>
+            </div>
+        </section>
+        <% } else if (p.overview && p.overview.cards) { %>
         <!-- Overview -->
-        <% if (p.overview && p.overview.cards) { %>
         <section class="py-14 md:py-20 bg-white section-animate">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto text-center mb-10">
@@ -64,10 +87,13 @@
 
         <!-- How It Works -->
         <% if (p.how_it_works && p.how_it_works.steps) { %>
-        <section class="py-16 md:py-24 bg-neutral-light section-animate">
+        <section class="py-16 md:py-24 bg-neutral-light<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto text-center mb-12">
                     <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.how_it_works.title %></h2>
+                    <% if (lang === 'en' && p.how_it_works.desc) { %>
+                    <p class="text-neutral text-base md:text-lg leading-relaxed"><%= p.how_it_works.desc %></p>
+                    <% } %>
                 </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <% p.how_it_works.steps.forEach(function(step) { %>
@@ -84,9 +110,14 @@
 
         <!-- Use Cases -->
         <% if (p.use_cases && p.use_cases.items) { %>
-        <section class="py-16 md:py-20 bg-white section-animate">
+        <section class="py-16 md:py-20 bg-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6">
-                <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-10 text-center"><%= p.use_cases.title %></h2>
+                <div class="max-w-4xl mx-auto text-center mb-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4"><%= p.use_cases.title %></h2>
+                    <% if (lang === 'en' && p.use_cases.desc) { %>
+                    <p class="text-neutral text-base md:text-lg leading-relaxed"><%= p.use_cases.desc %></p>
+                    <% } %>
+                </div>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <% p.use_cases.items.forEach(function(item) { %>
                     <article class="bg-neutral-light rounded-xl p-6">
@@ -99,7 +130,7 @@
         </section>
         <% } %>
 
-        <section id="video-generator" class="py-16 md:py-20 bg-white section-animate">
+        <section id="video-generator" class="py-16 md:py-20 bg-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 max-w-5xl space-y-12">
                 <div>
                     <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-4">What Lovart AI Video Generator Does</h2>
@@ -146,7 +177,7 @@
 
         <!-- FAQ -->
         <% if (p.faq && p.faq.items) { %>
-        <section class="py-16 md:py-20 bg-neutral-light section-animate">
+        <section class="py-16 md:py-20 bg-neutral-light<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 max-w-4xl">
                 <h2 class="text-2xl md:text-3xl font-bold text-neutral-dark mb-8 text-center"><%= p.faq.title %></h2>
                 <div class="space-y-6">
@@ -162,12 +193,12 @@
         <% } %>
 
         <!-- CTA -->
-        <section class="py-16 md:py-24 bg-gradient-to-br from-primary to-secondary text-white section-animate">
+        <section class="py-16 md:py-24 bg-gradient-to-br from-primary to-secondary text-white<%= lang === 'en' ? '' : ' section-animate' %>">
             <div class="container mx-auto px-6 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6"><%= p.cta.title %></h2>
                 <p class="text-lg mb-8 max-w-xl mx-auto opacity-90"><%= p.cta.desc %></p>
                 <a href="https://lovart.ai" target="_blank" rel="noopener noreferrer"
-                    class="bg-white text-primary px-10 py-4 rounded-md hover:bg-neutral-light transition-colors text-lg font-medium">
+                    class="inline-block bg-white text-primary px-10 py-4 rounded-md hover:bg-neutral-light transition-colors text-lg font-medium">
                     <%= p.cta.button %>
                 </a>
             </div>
@@ -176,12 +207,23 @@
         <!-- Related Resources -->
         <% if (p.related && p.related.items) { %>
         <section class="py-12 bg-white">
-            <div class="container mx-auto px-6 max-w-6xl">
+            <div class="container mx-auto px-6 max-w-4xl">
                 <h2 class="text-2xl font-bold mb-8 text-center"><%= p.related.title %></h2>
+                <% if (lang === 'en') { %>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <% p.related.items.forEach(function(item) { %>
+                    <article class="p-6 rounded-xl border border-gray-200 hover:shadow-md hover:border-primary/40 transition-all text-left">
+                        <h3 class="text-lg font-semibold text-neutral-dark mb-2"><%= item.title %></h3>
+                        <p class="text-sm text-neutral mb-3"><%= item.desc %></p>
+                        <a href="<%= link(item.href) %>" class="text-primary text-sm font-semibold hover:underline"><%= item.link_text %></a>
+                    </article>
+                    <% }); %>
+                </div>
+                <% } else { %>
                 <div class="grid md:grid-cols-4 gap-6">
-                    <% const relatedLinks = ['lovart-ai-logo-design', 'lovart-gpt-4o-image', 'lovart-3d-image-generator', 'lovart-design-features']; %>
+                    <% const relatedLinks = ['lovart-ai-image-generator', 'lovart-image-to-image', 'lovart-3d-image-generator', 'lovart-design-features']; %>
                     <% p.related.items.forEach(function(item, i) { %>
-                    <a href="<%= link(relatedLinks[i]) %>"
+                    <a href="<%= link(item.href || relatedLinks[i]) %>"
                         class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
                         <h3 class="font-semibold mb-1"><%= item.title %></h3>
                         <p class="text-xs text-neutral mb-2"><%= item.desc %></p>
@@ -189,26 +231,30 @@
                     </a>
                     <% }); %>
                 </div>
+                <% } %>
             </div>
         </section>
         <% } %>
     </main>
     <%- include('partials/footer') %>
     <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const currentYearEl = document.getElementById('currentYear');
+        if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         if (mobileMenuButton && mobileMenu) {
             mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         }
         const sections = document.querySelectorAll('.section-animate');
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-            }, { threshold: 0.1 });
-            sections.forEach(section => observer.observe(section));
-        } else {
-            sections.forEach(section => section.classList.add('is-visible'));
+        if (sections.length) {
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+                }, { threshold: 0.1 });
+                sections.forEach(section => observer.observe(section));
+            } else {
+                sections.forEach(section => section.classList.add('is-visible'));
+            }
         }
     </script>
 </body>
