@@ -9,7 +9,7 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
     <%- include('partials/head', { pageSeo: page.seo }) %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= page.seo.title %></title>
+    <title><%= lang === 'en' ? 'Lovart AI Agent: Features, Real Workflows & How to Try' : page.seo.title %></title>
     <meta name="description" content="<%= page.seo.description %>">
     <meta name="keywords" content="">
     <link rel="canonical" href="<%= canonicalUrl %>">
