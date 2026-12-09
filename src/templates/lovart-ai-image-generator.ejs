@@ -186,6 +186,12 @@
         <section class="py-12 bg-white">
             <div class="container mx-auto px-6 max-w-6xl">
                 <h2 class="text-2xl font-bold mb-8 text-center"><%= p.related.title %></h2>
+                <% if (lang === 'en') { %>
+                <p class="text-center text-neutral mb-8 max-w-2xl mx-auto">
+                    Need motion next? Continue with the
+                    <a href="<%= link('lovart-ai-video') %>" class="text-primary font-semibold">Lovart AI video generator</a>.
+                </p>
+                <% } %>
                 <div class="grid md:grid-cols-4 gap-6">
                     <% const relatedLinks = ['lovart-ai-logo-design', 'lovart-gpt-4o-image', 'lovart-3d-image-generator', 'lovart-design-features']; %>
                     <% p.related.items.forEach(function(item, i) { %>

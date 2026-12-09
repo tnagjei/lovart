@@ -357,6 +357,15 @@ const relatedLinks = relatedPaths
                                         <h2>
                                             <%= relatedSectionTitle %>
                                         </h2>
+                                        <% if (lang === 'en') { %>
+                                        <p style="margin: 0 0 18px; color: #555; line-height: 1.6;">
+                                            For moving visuals and reference-led edits, start with the
+                                            <a href="<%= link('lovart-ai-video') %>" style="color: #2B86C5; text-decoration: none; font-weight: 600;">Lovart AI Video</a>
+                                            guide and the
+                                            <a href="<%= link('lovart-image-to-image') %>" style="color: #2B86C5; text-decoration: none; font-weight: 600;">Lovart image to image</a>
+                                            walkthrough.
+                                        </p>
+                                        <% } %>
                                         <ul style="list-style: none; padding: 0; margin-bottom: 25px;">
                                             <% relatedLinks.forEach(function(item) { %>
                                                 <li style="margin-bottom: 15px;">

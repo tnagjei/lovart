@@ -81,6 +81,13 @@
                             <h2 class="text-3xl font-bold text-center mb-16">
                                 <%= t.lovart_free_page.features.title %>
                             </h2>
+                            <% if (lang === 'en') { %>
+                            <p class="text-center text-neutral -mt-10 mb-10 max-w-2xl mx-auto">
+                                Want to remix a saved still instead of starting over? Try the
+                                <a href="<%= link('lovart-image-to-image') %>" class="text-primary font-semibold">lovart image to image</a>
+                                workflow after your first export.
+                            </p>
+                            <% } %>
                             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                                 <!-- Feature Cards -->
                                 <% const features=[ { icon: '🎨' , key: 'ai_gen' }, { icon: '📂' , key: 'templates' }, {
@@ -120,6 +127,12 @@
                             <h2 class="text-3xl font-bold text-center mb-16">
                                 <%= t.lovart_free_page.use_cases.title %>
                             </h2>
+                            <% if (lang === 'en') { %>
+                            <p class="text-center text-neutral -mt-10 mb-10 max-w-2xl mx-auto">
+                                When a static concept is ready, turn it into motion with
+                                <a href="<%= link('lovart-ai-video') %>" class="text-primary font-semibold">lovart ai video</a>.
+                            </p>
+                            <% } %>
                             <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
                                 <% t.lovart_free_page.use_cases.items.forEach((item, index)=> { %>
                                     <div
