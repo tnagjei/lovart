@@ -625,6 +625,7 @@
             "yearly": "年付",
             "yearly_badge": "年付更省"
         },
+        "official_source": "官方价格来源，2026-12-09 核对",
         "plans": [
             {
                 "name": "Starter",
@@ -634,7 +635,7 @@
                 },
                 "period": {
                     "monthly": "/月",
-                    "yearly": "/月（按年计费）"
+                    "yearly": "/月（按年计费，$192/年）"
                 },
                 "desc": "适合个人创作者的入门方案，覆盖日常图像产出与基础商业发布。",
                 "features": [
@@ -654,7 +655,7 @@
                 },
                 "period": {
                     "monthly": "/月",
-                    "yearly": "/月（按年计费）"
+                    "yearly": "/月（按年计费，$324/年）"
                 },
                 "desc": "适合高频创作团队，兼顾成本与产能，支持无限慢速生成。",
                 "features": [
@@ -672,16 +673,16 @@
                 "badge": "最受欢迎",
                 "badge_type": "popular",
                 "price": {
-                    "monthly": "$69",
+                    "monthly": "$90",
                     "yearly": "$45"
                 },
                 "period": {
-                    "monthly": "/月（限时价）",
-                    "yearly": "/月（按年计费）"
+                    "monthly": "/月",
+                    "yearly": "/月（按年计费，首年 $540，次年 $888）"
                 },
                 "desc": "面向增长型团队，强调生成速度、并发能力与高质量输出。",
                 "features": [
-                    "限时促销价格，年付折扣更高",
+                    "年付折合每月 $45",
                     "每月 11,000 Fast Points",
                     "Unlimited Slow Generations + GPT Image 1.5",
                     "最多 8 个并发任务",
@@ -693,15 +694,15 @@
             },
             {
                 "name": "Ultimate",
-                "badge": "限时 50% OFF",
+                "badge": "年付 45% OFF",
                 "badge_type": "flash",
                 "price": {
-                    "monthly": "$149",
-                    "yearly": "$99"
+                    "monthly": "$199",
+                    "yearly": "$109"
                 },
                 "period": {
-                    "monthly": "/月（限时价）",
-                    "yearly": "/月（按年计费）"
+                    "monthly": "/月",
+                    "yearly": "/月（按年计费，首年 $1,308，次年 $1,992）"
                 },
                 "desc": "适合代理商与企业团队，提供更高配额、更高并发和更稳定支持。",
                 "features": [

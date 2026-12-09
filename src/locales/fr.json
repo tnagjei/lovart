@@ -609,6 +609,7 @@
             "yearly": "Annuel",
             "yearly_badge": "Économisez avec l’annuel"
         },
+        "official_source": "Source officielle, vérifiée le 2026-12-09",
         "plans": [
             {
                 "name": "Starter",
@@ -618,7 +619,7 @@
                 },
                 "period": {
                     "monthly": "/mois",
-                    "yearly": "/mois (facturé annuellement)"
+                    "yearly": "/mois (facturé annuellement, 192 $/an)"
                 },
                 "desc": "Une offre d’entrée pour les créateurs indépendants qui publient des visuels commerciaux chaque semaine.",
                 "features": [
@@ -638,7 +639,7 @@
                 },
                 "period": {
                     "monthly": "/mois",
-                    "yearly": "/mois (facturé annuellement)"
+                    "yearly": "/mois (facturé annuellement, 324 $/an)"
                 },
                 "desc": "Le plan équilibré pour les équipes de création qui veulent plus de débit et des générations lentes illimitées.",
                 "features": [
@@ -656,16 +657,16 @@
                 "badge": "Le plus populaire",
                 "badge_type": "popular",
                 "price": {
-                    "monthly": "$69",
+                    "monthly": "$90",
                     "yearly": "$45"
                 },
                 "period": {
-                    "monthly": "/mois (flash sale)",
-                    "yearly": "/mois (facturé annuellement)"
+                    "monthly": "/mois",
+                    "yearly": "/mois (facturé annuellement, 540 $ la première année, 888 $ ensuite)"
                 },
                 "desc": "Conçu pour les équipes à fort volume qui recherchent vitesse, parallélisme et qualité de sortie élevée.",
                 "features": [
-                    "Prix promotionnel avec forte économie annuelle",
+                    "La facturation annuelle ramène Pro à 45 $/mois",
                     "11 000 Fast Points par mois",
                     "Unlimited Slow Generations + GPT Image 1.5",
                     "Jusqu’à 8 tâches simultanées",
@@ -677,15 +678,15 @@
             },
             {
                 "name": "Ultimate",
-                "badge": "Flash Sale -50 %",
+                "badge": "45 % de remise à l’année",
                 "badge_type": "flash",
                 "price": {
-                    "monthly": "$149",
-                    "yearly": "$99"
+                    "monthly": "$199",
+                    "yearly": "$109"
                 },
                 "period": {
-                    "monthly": "/mois (flash sale)",
-                    "yearly": "/mois (facturé annuellement)"
+                    "monthly": "/mois",
+                    "yearly": "/mois (facturé annuellement, 1 308 $ la première année, 1 992 $ ensuite)"
                 },
                 "desc": "Capacité entreprise pour les agences et équipes avancées gérant plusieurs campagnes simultanément.",
                 "features": [

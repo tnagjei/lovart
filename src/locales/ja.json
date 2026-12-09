@@ -609,6 +609,7 @@
             "yearly": "年額",
             "yearly_badge": "年額でさらにお得"
         },
+        "official_source": "公式価格を 2026-12-09 に確認",
         "plans": [
             {
                 "name": "Starter",
@@ -618,7 +619,7 @@
                 },
                 "period": {
                     "monthly": "/月",
-                    "yearly": "/月（年払い）"
+                    "yearly": "/月（年払い、年間 $192）"
                 },
                 "desc": "個人クリエイター向けの入門プラン。日常的な制作と商用公開を安定して進められます。",
                 "features": [
@@ -638,7 +639,7 @@
                 },
                 "period": {
                     "monthly": "/月",
-                    "yearly": "/月（年払い）"
+                    "yearly": "/月（年払い、年間 $324）"
                 },
                 "desc": "制作量が多いチーム向けのバランス型プラン。コストを抑えつつ安定した処理能力を確保します。",
                 "features": [
@@ -656,16 +657,16 @@
                 "badge": "一番人気",
                 "badge_type": "popular",
                 "price": {
-                    "monthly": "$69",
+                    "monthly": "$90",
                     "yearly": "$45"
                 },
                 "period": {
-                    "monthly": "/月（期間限定）",
-                    "yearly": "/月（年払い）"
+                    "monthly": "/月",
+                    "yearly": "/月（年払い、初年度 $540、翌年以降 $888）"
                 },
                 "desc": "高速生成・高並列・高品質出力が必要な成長チーム向けの主力プランです。",
                 "features": [
-                    "期間限定価格で年額はさらにお得",
+                    "年払いで月換算 $45",
                     "毎月 11,000 Fast Points",
                     "Unlimited Slow Generations + GPT Image 1.5",
                     "同時実行タスク最大 8",
@@ -677,15 +678,15 @@
             },
             {
                 "name": "Ultimate",
-                "badge": "期間限定 50% OFF",
+                "badge": "年払い 45% OFF",
                 "badge_type": "flash",
                 "price": {
-                    "monthly": "$149",
-                    "yearly": "$99"
+                    "monthly": "$199",
+                    "yearly": "$109"
                 },
                 "period": {
-                    "monthly": "/月（期間限定）",
-                    "yearly": "/月（年払い）"
+                    "monthly": "/月",
+                    "yearly": "/月（年払い、初年度 $1,308、翌年以降 $1,992）"
                 },
                 "desc": "複数案件を同時運用する代理店・エンタープライズ向けの最大キャパシティプランです。",
                 "features": [

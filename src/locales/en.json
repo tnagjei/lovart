@@ -609,6 +609,7 @@
             "yearly": "Yearly",
             "yearly_badge": "Save more with yearly billing"
         },
+        "official_source": "Official source, checked 2026-12-09",
         "plans": [
             {
                 "name": "Starter",
@@ -618,7 +619,7 @@
                 },
                 "period": {
                     "monthly": "/month",
-                    "yearly": "/month (billed yearly)"
+                    "yearly": "/month (billed yearly; $192/year)"
                 },
                 "desc": "A practical entry plan for solo creators shipping client-ready visual content every week.",
                 "features": [
@@ -638,7 +639,7 @@
                 },
                 "period": {
                     "monthly": "/month",
-                    "yearly": "/month (billed yearly)"
+                    "yearly": "/month (billed yearly; $324/year)"
                 },
                 "desc": "The balanced plan for creators who need stronger throughput and unlimited slow generation for daily production.",
                 "features": [
@@ -656,16 +657,16 @@
                 "badge": "Most Popular",
                 "badge_type": "popular",
                 "price": {
-                    "monthly": "$69",
+                    "monthly": "$90",
                     "yearly": "$45"
                 },
                 "period": {
-                    "monthly": "/month (flash sale)",
-                    "yearly": "/month (billed yearly)"
+                    "monthly": "/month",
+                    "yearly": "/month (billed yearly; first year $540, renewal $888)"
                 },
                 "desc": "Built for high-volume teams that require speed, multi-tasking capacity, and higher output quality.",
                 "features": [
-                    "Flash sale pricing with strong yearly savings",
+                    "Annual billing brings Pro to $45/month",
                     "11,000 Fast Points each month",
                     "Unlimited Slow Generations + GPT Image 1.5",
                     "Up to 8 concurrent tasks",
@@ -677,15 +678,15 @@
             },
             {
                 "name": "Ultimate",
-                "badge": "Flash Sale 50% OFF",
+                "badge": "Annual 45% OFF",
                 "badge_type": "flash",
                 "price": {
-                    "monthly": "$149",
-                    "yearly": "$99"
+                    "monthly": "$199",
+                    "yearly": "$109"
                 },
                 "period": {
-                    "monthly": "/month (flash sale)",
-                    "yearly": "/month (billed yearly)"
+                    "monthly": "/month",
+                    "yearly": "/month (billed yearly; first year $1,308, renewal $1,992)"
                 },
                 "desc": "Enterprise-level capacity for agencies and advanced teams managing multiple campaigns at once.",
                 "features": [
