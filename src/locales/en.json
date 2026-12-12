@@ -3864,6 +3864,10 @@
                 {
                     "path": "/lovart-ai-agent",
                     "title": "What Is a Lovart AI Agent?"
+                },
+                {
+                    "path": "/lovart-background-remover",
+                    "title": "Lovart Background Remover"
                 }
             ]
         },

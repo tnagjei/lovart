@@ -140,7 +140,7 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
         <section id="skill-api" class="py-16 bg-white border-y border-neutral/10">
             <div class="container mx-auto px-6 max-w-5xl">
                 <h2 class="text-3xl font-bold text-neutral-dark mb-4">Lovart Skill, Agent, and API Boundary</h2>
-                <p class="text-neutral leading-relaxed mb-6">A skill can describe a reusable workflow, while an agent describes a multi-step task pattern. Neither term proves a public Lovart API, SDK, or self-serve key.</p>
+                <p class="text-neutral leading-relaxed mb-6">A skill can describe a reusable workflow, while an agent describes a multi-step task pattern. Neither term proves a public Lovart API, SDK, or self-serve key.<% if (lang === 'en') { %> For the developer angle, see <a href="<%= link('/lovart-code') %>" class="text-primary font-semibold">lovart code</a>.<% } %></p>
                 <div class="overflow-x-auto rounded-xl border border-neutral/10">
                     <table class="min-w-full bg-white text-left text-sm">
                         <thead class="bg-neutral-light"><tr><th class="px-6 py-4">Claim</th><th class="px-6 py-4">Evidence label</th><th class="px-6 py-4">Safe next step</th></tr></thead>
@@ -171,6 +171,9 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
                         </tbody>
                     </table>
                 </div>
+                <% if (lang === 'en') { %>
+                <p class="text-sm text-neutral/80 mt-6">For background-specific steps, see <a href="<%= link('/lovart-background-remover') %>" class="text-primary font-semibold">lovart background remover</a>.</p>
+                <% } %>
             </div>
         </section>
 
