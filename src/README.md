@@ -16,3 +16,4 @@
 - `templates/lovart-vs-nano-banana.ejs`：Lovart vs Nano Banana 独立英文对比页
 - `templates/lovart-vs-weavy.ejs`：Lovart vs Weavy/Figma Weave 独立英文对比页
 - `templates/lovart-prompt-guide.ejs`：Lovart prompt 指南长文页
+- `templates/best-ai-video-models.ejs`：AI 视频模型静态比价页（英文单页，8 模型×13 列，数字与来源取数日见页内，Higgsfield Arena 分数+BytePlus 官方价）
