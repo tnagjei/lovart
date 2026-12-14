@@ -199,8 +199,8 @@
     },
     "lovart_api_page": {
         "seo": {
-            "title": "Documentacion de la API de Lovart | Integracion de API y SDK de Diseno con IA",
-            "description": "Documentacion de la API de diseno de Lovart AI. Integra capacidades de diseno con IA en tus aplicaciones mediante API REST y SDK.",
+            "title": "Estado y documentación de la API de Lovart 2026: qué pueden verificar los desarrolladores",
+            "description": "Revisión independiente de la documentación de la API de Lovart y del acceso oficial en lovart.ai/tools/ai-api-access: qué está verificado y qué no, y alternativas para desarrolladores en 2026.",
             "keywords": "API Lovart, API de diseno IA, SDK de diseno, documentacion API Lovart"
         }
     },

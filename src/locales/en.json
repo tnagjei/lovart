@@ -818,8 +818,8 @@
                     "a": "Yes. All four plans provide lower effective monthly pricing when billed yearly. This is the recommended option for long-term production teams."
                 },
                 {
-                   "q": "How should teams choose between Pro and Ultimate?",
-                   "a": "Choose Pro for high-volume marketing and product design teams. Choose Ultimate when you require higher concurrency, larger monthly quotas, and enterprise-level support windows."
+                    "q": "How should teams choose between Pro and Ultimate?",
+                    "a": "Choose Pro for high-volume marketing and product design teams. Choose Ultimate when you require higher concurrency, larger monthly quotas, and enterprise-level support windows."
                 },
                 {
                     "q": "Is Lovart AI really free?",
@@ -2004,12 +2004,12 @@
     },
     "lovart_ai_code_page": {
         "seo": {
-            "title": "Lovart AI Code & API: What Developers Can Actually Use",
+            "title": "Lovart AI Code & GitHub: Developer Workflows & Open Source",
             "description": "Independent Lovart AI code and API guide: what is publicly verifiable, what remains unconfirmed, developer routes, alternatives and source labels.",
-            "keywords": "lovart for developers, lovart api, lovart sdk, ai design api, integrate lovart, lovart developer platform, lovart ai code"
+            "keywords": "lovart ai code, lovart github, lovart developer workflows, lovart open source"
         },
         "hero": {
-            "title": "Lovart AI Code and API: What Developers Can Actually Use",
+            "title": "Lovart AI Code & GitHub: Developer Workflows (Not Promo Codes)",
             "description": "This page separates confirmed Lovart developer resources from unverified API claims, then points to practical integration paths and official pages.",
             "badges": [
                 "Developer access: verify officially",
@@ -2177,18 +2177,18 @@
     },
     "lovart_api_page": {
         "seo": {
-            "title": "Lovart API Documentation - AI Design API & SDK Integration",
-            "description": "Lovart AI Design API documentation. Integrate powerful AI design capabilities into your applications with our RESTful API and SDKs.",
-            "keywords": "Lovart API, AI design API, design SDK, API documentation, Lovart ai api, integration guide"
+            "title": "Lovart API Status & Docs 2026: What Developers Can Verify",
+            "description": "Independent check on Lovart API docs, official access at lovart.ai/tools/ai-api-access, what is verified vs unconfirmed, and developer alternatives in 2026.",
+            "keywords": "Lovart API status, Lovart API documentation 2026, lovart ai api, Lovart API access, developer alternatives"
         },
         "hero": {
-            "title": "Lovart API Documentation",
-            "description": "Integrate powerful AI design capabilities into your applications with our comprehensive RESTful API and SDKs.",
+            "title": "Lovart API Documentation & Access Status (2026)",
+            "description": "Lovart lists an official API page at lovart.ai/tools/ai-api-access, but public REST endpoints, self-serve API keys, and official SDK documentation have not been independently confirmed.",
             "badges": [
-                "🚀 RESTful API",
-                "📚 Multiple SDKs",
-                "🔒 Secure Authentication",
-                "📊 Real-time Processing"
+                "Official access page: lovart.ai/tools/ai-api-access",
+                "Public endpoints: not independently confirmed",
+                "Self-serve API keys: unconfirmed",
+                "Independent status check"
             ]
         },
         "quick_start": {
@@ -2210,7 +2210,7 @@
         "auth": {
             "title": "Authentication",
             "key_auth_title": "API Key Authentication",
-            "desc": "All API requests require authentication using your API key. Include your API key in the Authorization header:",
+            "desc": "We could not independently confirm a self-serve API key or a public authentication method. Check the official API access page for current instructions.",
             "security_note_title": "Security Note:",
             "security_note": "Keep your API key secure and never expose it in client-side code."
         },
@@ -2414,28 +2414,20 @@
             "title": "Frequently Asked Questions About Lovart API",
             "items": [
                 {
-                    "q": "What is the Lovart API used for?",
-                    "a": "The Lovart API enables programmatic access to AI-powered design features including image generation, image editing, video creation, and template-based workflows. It is designed for developers and businesses looking to integrate AI design capabilities."
+                    "q": "Is there official Lovart API documentation?",
+                    "a": "Lovart has an API page at lovart.ai/tools/ai-api-access. We could not independently confirm whether a full, public API reference document is available without a paid account."
                 },
                 {
-                    "q": "How much does the Lovart API cost?",
-                    "a": "It is available through several subscription plans. Pricing starts at $9/month for the Starter plan, which includes 1,200 fast credits. Higher tiers — Basic ($29), Pro ($49), and Ultimate ($99) — offer more credits and priority processing."
+                    "q": "Does Lovart have a developer portal?",
+                    "a": "We could not confirm the existence of a dedicated public developer portal. The closest official resource is lovart.ai/tools/ai-api-access."
                 },
                 {
-                    "q": "Does the Lovart API offer a free plan?",
-                    "a": "Yes, Lovart provides a free tier that allows users to explore the platform's core AI design capabilities with a limited number of credits. You can upgrade to a paid plan at any time for additional access."
+                    "q": "Is lovart.info the official Lovart documentation site?",
+                    "a": "No. lovart.info is an independent informational resource. We are not affiliated with Lovart. For official docs, visit lovart.ai."
                 },
                 {
-                    "q": "What AI models does the Lovart API support?",
-                    "a": "The Lovart API supports multiple state-of-the-art AI models including Flux, Stable Diffusion, and proprietary models, giving users access to a wide range of visual styles and quality levels."
-                },
-                {
-                    "q": "Can I use Lovart API generated images for commercial purposes?",
-                    "a": "Yes, all paid plans include commercial usage rights. You can use generated images and videos for business projects, marketing materials, and client deliverables."
-                },
-                {
-                    "q": "How do I access the Lovart API?",
-                    "a": "The Lovart API is accessible through the web platform at lovart.ai and via the official Discord Bot. Visit the platform to create an account and explore the available features."
+                    "q": "Does Lovart have an OpenAPI or Swagger spec?",
+                    "a": "We were unable to locate or verify a publicly available OpenAPI or Swagger specification for Lovart. Check lovart.ai/tools/ai-api-access for the latest."
                 }
             ]
         },
@@ -2443,29 +2435,24 @@
             "title": "Explore More Lovart API Resources",
             "items": [
                 {
-                    "title": "Pricing Plans",
-                    "desc": "Compare Lovart API subscription tiers",
-                    "link_text": "View Pricing →"
+                    "title": "Lovart API Pricing",
+                    "desc": "What API access costs are confirmed, and where to check",
+                    "link_text": "View pricing status →"
                 },
                 {
-                    "title": "Free Plan",
-                    "desc": "Try the Lovart API for free",
-                    "link_text": "Start Free →"
+                    "title": "Lovart API Key",
+                    "desc": "Whether a self-serve API key is available, and what remains unconfirmed",
+                    "link_text": "Check API key status →"
                 },
                 {
-                    "title": "Design Features",
-                    "desc": "Explore all Lovart AI design tools",
-                    "link_text": "View Features →"
-                },
-                {
-                    "title": "AI Technology",
-                    "desc": "Learn about Lovart's AI technology",
-                    "link_text": "Learn More →"
+                    "title": "Developer Options",
+                    "desc": "Workflows and alternatives when public API access is unconfirmed",
+                    "link_text": "Explore options →"
                 },
                 {
                     "title": "Lovart AI Code",
-                    "desc": "Technical integration guides for developers",
-                    "link_text": "AI Code Guide →"
+                    "desc": "Developer workflows and GitHub/open-source status",
+                    "link_text": "AI Code guide →"
                 }
             ]
         }
@@ -4017,8 +4004,8 @@
                     "desc": "A powerful image generator, but it requires navigating Discord interfaces, whereas Lovart offers a dedicated, professional web UI."
                 },
                 {
-                   "title": "Figma",
-                   "desc": "The industry standard for UI/UX, but it focuses on manual vector design rather than instant AI asset creation."
+                    "title": "Figma",
+                    "desc": "The industry standard for UI/UX, but it focuses on manual vector design rather than instant AI asset creation."
                 },
                 {
                     "title": "Freepik",
@@ -6103,7 +6090,7 @@
             "title": "Other Developer Resources",
             "items": [
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API Documentation",
                     "desc": "What official developer docs exist for Lovart?"
                 },
@@ -6326,7 +6313,7 @@
                     "desc": "How to get Lovart API access."
                 },
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API Documentation",
                     "desc": "What official documentation is available."
                 },
@@ -6435,7 +6422,7 @@
                     "desc": "How to get Lovart API access."
                 },
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API Documentation",
                     "desc": "What official documentation exists."
                 },

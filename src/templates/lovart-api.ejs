@@ -1,5 +1,73 @@
 <!DOCTYPE html>
 <% const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: t.nav.api, href: canonicalUrl }]; %>
+<% const page = t.lovart_api_page; %>
+<% const doc = t.lovart_api_documentation_page || page; %>
+<% const L = {
+  en: {
+    verified: 'Verified', pending: 'Pending confirmation', third: 'Third-party claim',
+    colItem: 'Item', colDetail: 'What is confirmed / unconfirmed', colLabel: 'Evidence label',
+    tableTitle: 'Confirmed, pending, and third-party API claims',
+    rows: [
+      ['Official API access page (lovart.ai/tools/ai-api-access)', 'The official starting point for Lovart developer information.', 'verified'],
+      ['Public REST endpoints, request/response formats, and auth flows', 'Not independently confirmed. Do not rely on endpoint examples from third-party tutorials.', 'pending'],
+      ['Self-serve API key', 'Not confirmed. Availability may depend on account, plan, or sales approval.', 'pending'],
+      ['Official SDK, client library, or OpenAPI/Swagger spec', 'No official SDK name, OpenAPI file, or code sample was verified.', 'pending'],
+      ['Third-party tutorials claiming specific endpoints or keys', 'Treat as unconfirmed unless lovart.ai/tools/ai-api-access states otherwise.', 'third']
+    ]
+  },
+  zh: {
+    verified: '已证实', pending: '待证实', third: '第三方传闻',
+    colItem: '事项', colDetail: '已证实／未证实说明', colLabel: '证据标签',
+    tableTitle: '已证实、待证实与第三方传闻对照',
+    rows: [
+      ['官方 API 访问页（lovart.ai/tools/ai-api-access）', 'Lovart 官方开发者信息的起点。', 'verified'],
+      ['公开 REST 接口、请求／响应格式与鉴权流程', '未得到独立证实。请勿依赖第三方教程中的接口示例。', 'pending'],
+      ['自助 API Key', '未证实。可用性可能取决于账号、套餐或销售审核。', 'pending'],
+      ['官方 SDK、客户端库或 OpenAPI／Swagger 规范', '未核实到任何官方 SDK 名称、OpenAPI 文件或代码示例。', 'pending'],
+      ['第三方教程声称的具体接口或密钥', '除非 lovart.ai/tools/ai-api-access 另有说明，否则按未证实处理。', 'third']
+    ]
+  },
+  fr: {
+    verified: 'Vérifié', pending: 'En attente de confirmation', third: 'Affirmation de tiers',
+    colItem: 'Élément', colDetail: 'Ce qui est confirmé ou non', colLabel: 'Niveau de preuve',
+    tableTitle: 'Affirmations confirmées, en attente et de tiers',
+    rows: [
+      ['Page d’accès API officielle (lovart.ai/tools/ai-api-access)', 'Le point de départ officiel des informations développeurs Lovart.', 'verified'],
+      ['Endpoints REST publics, formats de requête/réponse et authentification', 'Non confirmés de façon indépendante. Ne vous fiez pas aux exemples de tutoriels tiers.', 'pending'],
+      ['Clé API en libre-service', 'Non confirmée. La disponibilité peut dépendre du compte, du plan ou d’une validation commerciale.', 'pending'],
+      ['SDK officiel, bibliothèque cliente ou spécification OpenAPI/Swagger', 'Aucun nom de SDK officiel, fichier OpenAPI ni exemple de code n’a été vérifié.', 'pending'],
+      ['Tutoriels tiers annonçant des endpoints ou des clés précis', 'À traiter comme non confirmés, sauf indication contraire sur lovart.ai/tools/ai-api-access.', 'third']
+    ]
+  },
+  ja: {
+    verified: '確認済み', pending: '要確認', third: '第三者情報',
+    colItem: '項目', colDetail: '確認できたこと／できなかったこと', colLabel: '証拠ラベル',
+    tableTitle: '確認済み・要確認・第三者情報の対照',
+    rows: [
+      ['公式 API アクセスページ（lovart.ai/tools/ai-api-access）', 'Lovart の開発者情報の公式な起点です。', 'verified'],
+      ['公開 REST エンドポイント、リクエスト／レスポンス形式、認証フロー', '独立して確認できていません。第三者チュートリアルのエンドポイント例には依存しないでください。', 'pending'],
+      ['セルフサービス API キー', '未確認です。利用可否はアカウント、プラン、営業承認によって異なる場合があります。', 'pending'],
+      ['公式 SDK、クライアントライブラリ、OpenAPI／Swagger 仕様', '公式 SDK 名、OpenAPI ファイル、コードサンプルは確認できていません。', 'pending'],
+      ['特定のエンドポイントやキーをうたう第三者チュートリアル', 'lovart.ai/tools/ai-api-access に別途記載がない限り、未確認として扱ってください。', 'third']
+    ]
+  }
+}[lang] || {
+  en: {
+    verified: 'Verified', pending: 'Pending confirmation', third: 'Third-party claim',
+    colItem: 'Item', colDetail: 'What is confirmed / unconfirmed', colLabel: 'Evidence label',
+    tableTitle: 'Confirmed, pending, and third-party API claims',
+    rows: [
+      ['Official API access page (lovart.ai/tools/ai-api-access)', 'The official starting point for Lovart developer information.', 'verified'],
+      ['Public REST endpoints, request/response formats, and auth flows', 'Not independently confirmed. Do not rely on endpoint examples from third-party tutorials.', 'pending'],
+      ['Self-serve API key', 'Not confirmed. Availability may depend on account, plan, or sales approval.', 'pending'],
+      ['Official SDK, client library, or OpenAPI/Swagger spec', 'No official SDK name, OpenAPI file, or code sample was verified.', 'pending'],
+      ['Third-party tutorials claiming specific endpoints or keys', 'Treat as unconfirmed unless lovart.ai/tools/ai-api-access states otherwise.', 'third']
+    ]
+  }
+}.en;
+const labelText = { verified: L.verified, pending: L.pending, third: L.third };
+const labelClass = { verified: 'text-green-700 font-semibold', pending: 'text-amber-700 font-semibold', third: 'text-orange-700 font-semibold' };
+%>
 <html lang="<%= lang %>" class="scroll-smooth">
 
 <head>
@@ -7,38 +75,33 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>
-            <%= t.lovart_api_page.seo.title %>
+            <%= page.seo.title %>
         </title>
-        <meta name="description" content="<%= t.lovart_api_page.seo.description %>">
-        <meta name="keywords" content="<%= t.lovart_api_page.seo.keywords %>">
+        <meta name="description" content="<%= page.seo.description %>">
+        <meta name="keywords" content="<%= page.seo.keywords %>">
         <link rel="canonical" href="<%= canonicalUrl %>">
         <%- include('partials/hreflang') %>
-            <!-- Local CSS -->
             <link rel="stylesheet" href="/styles.css">
             <link rel="icon" href="/favicon.ico" type="image/x-icon">
             <%- include('partials/analytics') %>
                 <%- include('partials/schema-breadcrumb', { breadcrumbItems }) %>
-
 </head>
 
 <body class="bg-neutral-light text-neutral-dark antialiased">
 
     <%- include('partials/header') %>
-
     <%- include('partials/breadcrumb', { breadcrumbItems }) %>
         <main>
-            <!-- Hero Section -->
             <section class="bg-primary-dark/5 py-16 md:py-24">
                 <div class="container mx-auto px-6 text-center">
                     <h1 class="text-4xl md:text-5xl font-bold mb-6 animate-fade-in-up">
-                        <%= t.lovart_api_page.hero.title %>
+                        <%= page.hero.title %>
                     </h1>
-                    <p class="text-xl text-neutral mb-8 max-w-2xl mx-auto animate-fade-in-up"
-                        style="animation-delay: 0.2s;">
-                        <%= t.lovart_api_page.hero.description %>
+                    <p class="text-xl text-neutral mb-8 max-w-3xl mx-auto animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <%= page.hero.description %>
                     </p>
                     <div class="flex flex-wrap justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
-                        <% t.lovart_api_page.hero.badges.forEach(badge=> { %>
+                        <% page.hero.badges.forEach(badge=> { %>
                             <span class="px-4 py-2 bg-white rounded-full text-sm font-semibold shadow-sm text-primary">
                                 <%= badge %>
                             </span>
@@ -47,300 +110,86 @@
                 </div>
             </section>
 
-            <!-- What is Lovart API Section -->
+            <section id="api-status" class="py-16 bg-white border-b border-neutral-light/20">
+                <div class="container mx-auto px-6 max-w-5xl">
+                    <h2 class="text-3xl font-bold mb-8 text-center"><%= L.tableTitle %></h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm bg-white shadow-sm rounded-xl overflow-hidden">
+                            <thead>
+                                <tr class="bg-neutral-light/60 border-b border-neutral-light/30">
+                                    <th class="p-4 font-semibold"><%= L.colItem %></th>
+                                    <th class="p-4 font-semibold"><%= L.colDetail %></th>
+                                    <th class="p-4 font-semibold"><%= L.colLabel %></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-neutral-light/20">
+                                <% L.rows.forEach(row=> { %>
+                                <tr>
+                                    <td class="p-4 font-medium text-neutral-dark"><%= row[0] %></td>
+                                    <td class="p-4 text-neutral"><%= row[1] %></td>
+                                    <td class="p-4 <%= labelClass[row[2]] %>"><%= labelText[row[2]] %></td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <section class="py-16 border-b border-neutral-light/20">
+                <div class="container mx-auto px-6 max-w-6xl grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-neutral-light/30">
+                        <h2 class="text-2xl font-bold mb-6"><%= doc.confirmed.title %></h2>
+                        <ul class="space-y-3">
+                            <% doc.confirmed.items.forEach(item=> { %>
+                            <li class="flex items-start gap-2 text-neutral text-sm leading-relaxed">
+                                <span class="text-green-600 font-bold">✓</span><span><%= item %></span>
+                            </li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-neutral-light/30">
+                        <h2 class="text-2xl font-bold mb-6"><%= doc.not_verified.title %></h2>
+                        <ul class="space-y-3">
+                            <% doc.not_verified.items.forEach(item=> { %>
+                            <li class="flex items-start gap-2 text-neutral text-sm leading-relaxed">
+                                <span class="text-amber-600 font-bold">!</span><span><%= item %></span>
+                            </li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <% if (doc.official_links && doc.official_links.items) { %>
+            <section class="py-16 bg-white border-b border-neutral-light/20">
                 <div class="container mx-auto px-6 max-w-4xl">
-                    <h2 class="text-3xl font-bold mb-6">
-                        <%= t.lovart_api_page.what.title %>
-                    </h2>
-                    <p class="text-neutral mb-8 leading-relaxed">
-                        <%= t.lovart_api_page.what.desc %>
-                    </p>
-                    <div class="flex flex-wrap gap-4">
-                        <% t.lovart_api_page.what.tags.forEach(tag=> { %>
-                            <span class="px-4 py-2 bg-primary/10 rounded-full text-sm font-semibold text-primary">
-                                <%= tag %>
-                            </span>
-                            <% }) %>
+                    <h2 class="text-2xl font-bold mb-8 text-center"><%= doc.official_links.title %></h2>
+                    <div class="space-y-4">
+                        <% doc.official_links.items.forEach(item=> { %>
+                        <div class="p-6 rounded-xl border border-neutral-light/30">
+                            <a href="<%= item.url %>" class="text-primary font-semibold hover:underline"><%= item.label %></a>
+                            <p class="text-neutral text-sm mt-2"><%= item.desc %></p>
+                        </div>
+                        <% }) %>
                     </div>
+                    <p class="text-neutral text-sm mt-8 leading-relaxed"><%= doc.disclaimer || '' %></p>
                 </div>
             </section>
+            <% } %>
 
-            <!-- Authentication Section -->
-            <section class="py-16 border-b border-neutral-light/20">
-                <div class="container mx-auto px-6 max-w-4xl">
-                    <h2 class="text-3xl font-bold mb-8">
-                        <%= t.lovart_api_page.auth.title %>
-                    </h2>
-                    <div class="bg-white p-8 rounded-xl shadow-lg border border-neutral-light/30">
-                        <h3 class="text-xl font-semibold mb-4">
-                            <%= t.lovart_api_page.auth.key_auth_title %>
-                        </h3>
-                        <p class="text-neutral mb-4">
-                            <%= t.lovart_api_page.auth.desc %>
-                        </p>
-                        <div class="bg-neutral-dark text-white p-4 rounded-lg font-mono text-sm overflow-x-auto mb-6">
-                            Authorization: Bearer YOUR_API_KEY
-                        </div>
-                        <div class="flex items-start gap-3 bg-yellow-50 p-4 rounded-lg border border-yellow-100">
-                            <svg class="w-6 h-6 text-yellow-600 flex-shrink-0" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                            </svg>
-                            <div>
-                                <strong class="text-yellow-800 block mb-1">
-                                    <%= t.lovart_api_page.auth.security_note_title %>
-                                </strong>
-                                <p class="text-yellow-700 text-sm">
-                                    <%= t.lovart_api_page.auth.security_note %>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Endpoints Section with Tabs -->
-            <section class="py-16 bg-white">
-                <div class="container mx-auto px-6 max-w-6xl">
-                    <h2 class="text-3xl font-bold mb-10 text-center">
-                        <%= t.lovart_api_page.endpoints.title %>
-                    </h2>
-
-                    <!-- Tabs Navigation -->
-                    <div class="flex flex-wrap justify-center border-b border-neutral-light/50 mb-12">
-                        <button
-                            class="tab-btn px-6 py-3 font-medium text-neutral hover:text-primary border-b-2 border-transparent hover:border-primary transition-all active"
-                            data-tab="design">
-                            <%= t.lovart_api_page.endpoints.tabs.design %>
-                        </button>
-                        <button
-                            class="tab-btn px-6 py-3 font-medium text-neutral hover:text-primary border-b-2 border-transparent hover:border-primary transition-all"
-                            data-tab="image">
-                            <%= t.lovart_api_page.endpoints.tabs.image %>
-                        </button>
-                        <button
-                            class="tab-btn px-6 py-3 font-medium text-neutral hover:text-primary border-b-2 border-transparent hover:border-primary transition-all"
-                            data-tab="templates">
-                            <%= t.lovart_api_page.endpoints.tabs.templates %>
-                        </button>
-                        <button
-                            class="tab-btn px-6 py-3 font-medium text-neutral hover:text-primary border-b-2 border-transparent hover:border-primary transition-all"
-                            data-tab="user">
-                            <%= t.lovart_api_page.endpoints.tabs.user %>
-                        </button>
-                    </div>
-
-                    <!-- Tabs Content -->
-                    <div class="tab-content relative min-h-[300px]">
-                        <!-- Design Tab -->
-                        <div class="tab-pane active fade-in" id="design">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">POST</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/design/generate</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.design.generate.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.design.generate.desc %>
-                                    </p>
-                                </div>
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">GET</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/design/{id}</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.design.status.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.design.status.desc %>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Image Tab -->
-                        <div class="tab-pane hidden fade-in" id="image">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">POST</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/image/upload</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.image.upload.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.image.upload.desc %>
-                                    </p>
-                                </div>
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">POST</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/image/enhance</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.image.enhance.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.image.enhance.desc %>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Templates Tab -->
-                        <div class="tab-pane hidden fade-in" id="templates">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">GET</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/templates</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.templates.list.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.templates.list.desc %>
-                                    </p>
-                                </div>
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">GET</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/templates/{id}</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.templates.details.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.templates.details.desc %>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- User Tab -->
-                        <div class="tab-pane hidden fade-in" id="user">
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">GET</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/user/me</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.user.info.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.user.info.desc %>
-                                    </p>
-                                </div>
-                                <div
-                                    class="p-6 border border-neutral-light/30 rounded-lg hover:shadow-md transition-shadow">
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <span
-                                            class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">GET</span>
-                                        <code class="text-sm font-mono text-neutral-dark">/v1/user/usage</code>
-                                    </div>
-                                    <h4 class="text-lg font-semibold mb-2">
-                                        <%= t.lovart_api_page.endpoints.user.usage.title %>
-                                    </h4>
-                                    <p class="text-neutral text-sm">
-                                        <%= t.lovart_api_page.endpoints.user.usage.desc %>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Lovart API Core Capabilities Section -->
-            <section class="py-16 border-b border-neutral-light/20">
-                <div class="container mx-auto px-6 max-w-6xl">
-                    <h2 class="text-3xl font-bold mb-10 text-center">
-                        <%= t.lovart_api_page.capabilities.title %>
-                    </h2>
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <% t.lovart_api_page.capabilities.items.forEach(item=> { %>
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all text-center">
-                                <span class="text-3xl mb-4 block">
-                                    <%= item.icon %>
-                                </span>
-                                <h3 class="text-lg font-semibold mb-2">
-                                    <%= item.title %>
-                                </h3>
-                                <p class="text-sm text-neutral">
-                                    <%= item.desc %>
-                                </p>
-                            </div>
-                            <% }) %>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Why Choose Lovart API Section -->
-            <section class="py-16 bg-white">
-                <div class="container mx-auto px-6 max-w-6xl">
-                    <h2 class="text-3xl font-bold mb-10 text-center">
-                        <%= t.lovart_api_page.why.title %>
-                    </h2>
-                    <div class="grid md:grid-cols-2 gap-8">
-                        <% t.lovart_api_page.why.items.forEach(item=> { %>
-                            <div
-                                class="flex items-start gap-4 p-6 rounded-xl border border-neutral-light/30 hover:shadow-md transition-all">
-                                <span class="text-2xl flex-shrink-0">
-                                    <%= item.icon %>
-                                </span>
-                                <div>
-                                    <h3 class="text-lg font-semibold mb-2">
-                                        <%= item.title %>
-                                    </h3>
-                                    <p class="text-sm text-neutral">
-                                        <%= item.desc %>
-                                    </p>
-                                </div>
-                            </div>
-                            <% }) %>
-                    </div>
-                </div>
-            </section>
-
-            <!-- FAQ Section -->
             <section class="py-16 border-b border-neutral-light/20">
                 <div class="container mx-auto px-6 max-w-4xl">
                     <h2 class="text-3xl font-bold mb-10 text-center">
-                        <%= t.lovart_api_page.faq.title %>
+                        <%= page.faq.title %>
                     </h2>
                     <div class="space-y-4">
-                        <% t.lovart_api_page.faq.items.forEach(item=> { %>
-                            <details
-                                class="group bg-white rounded-xl shadow-sm border border-neutral-light/30 overflow-hidden">
-                                <summary
-                                    class="flex items-center justify-between cursor-pointer p-6 font-semibold text-neutral-dark hover:text-primary transition-colors">
+                        <% page.faq.items.forEach(item=> { %>
+                            <details class="group bg-white rounded-xl shadow-sm border border-neutral-light/30 overflow-hidden">
+                                <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-neutral-dark hover:text-primary transition-colors">
                                     <%= item.q %>
-                                        <svg class="w-5 h-5 text-neutral transition-transform group-open:rotate-180 flex-shrink-0 ml-4"
-                                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M19 9l-7 7-7-7" />
+                                        <svg class="w-5 h-5 text-neutral transition-transform group-open:rotate-180 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l7-7-7-7" />
                                         </svg>
                                 </summary>
                                 <div class="px-6 pb-6 text-neutral text-sm leading-relaxed">
@@ -348,58 +197,6 @@
                                 </div>
                             </details>
                             <% }) %>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Support Section -->
-            <section class="py-16 bg-neutral-light/30">
-                <div class="container mx-auto px-6 max-w-4xl text-center">
-                    <h2 class="text-3xl font-bold mb-4">
-                        <%= t.lovart_api_page.support.title %>
-                    </h2>
-                    <p class="text-neutral mb-12">
-                        <%= t.lovart_api_page.support.subtitle %>
-                    </p>
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
-                            <span class="text-3xl mb-4 block">📚</span>
-                            <h3 class="text-lg font-semibold mb-2">
-                                <%= t.lovart_api_page.support.docs.title %>
-                            </h3>
-                            <p class="text-sm text-neutral mb-4">
-                                <%= t.lovart_api_page.support.docs.desc %>
-                            </p>
-                            <a href="<%= link('help') %>" class="text-primary font-medium hover:underline text-sm">
-                                <%= t.lovart_api_page.support.docs.link %>
-                            </a>
-                        </div>
-                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
-                            <span class="text-3xl mb-4 block">💬</span>
-                            <h3 class="text-lg font-semibold mb-2">
-                                <%= t.lovart_api_page.support.community.title %>
-                            </h3>
-                            <p class="text-sm text-neutral mb-4">
-                                <%= t.lovart_api_page.support.community.desc %>
-                            </p>
-                            <a href="https://discord.com/invite/3Fr4KPrwbA"
-                                class="text-primary font-medium hover:underline text-sm">
-                                <%= t.lovart_api_page.support.community.link %>
-                            </a>
-                        </div>
-                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all">
-                            <span class="text-3xl mb-4 block">✉️</span>
-                            <h3 class="text-lg font-semibold mb-2">
-                                <%= t.lovart_api_page.support.email.title %>
-                            </h3>
-                            <p class="text-sm text-neutral mb-4">
-                                <%= t.lovart_api_page.support.email.desc %>
-                            </p>
-                            <a href="mailto:support@lovart.ai"
-                                class="text-primary font-medium hover:underline text-sm">
-                                <%= t.lovart_api_page.support.email.link %>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -412,60 +209,31 @@
             </section>
             <% } %>
 
-            <!-- Related Resources Section -->
             <section class="py-12 bg-white">
                 <div class="container mx-auto px-6 max-w-6xl">
                     <h2 class="text-2xl font-bold mb-8 text-center">
-                        <%= t.lovart_api_page.related.title %>
+                        <%= page.related.title %>
                     </h2>
                     <div class="grid md:grid-cols-4 gap-6">
-                        <a href="<%= link('lovart-pricing') %>"
-                            class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
-                            <h3 class="font-semibold mb-1">
-                                <%= t.lovart_api_page.related.items[0].title %>
-                            </h3>
-                            <p class="text-xs text-neutral mb-2">
-                                <%= t.lovart_api_page.related.items[0].desc %>
-                            </p>
-                            <span class="text-primary text-sm font-medium">
-                                <%= t.lovart_api_page.related.items[0].link_text %>
-                            </span>
+                        <a href="<%= link('lovart-api-pricing') %>" class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
+                            <h3 class="font-semibold mb-1"><%= page.related.items[0].title %></h3>
+                            <p class="text-xs text-neutral mb-2"><%= page.related.items[0].desc %></p>
+                            <span class="text-primary text-sm font-medium"><%= page.related.items[0].link_text %></span>
                         </a>
-                        <a href="<%= link('lovart-free') %>"
-                            class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
-                            <h3 class="font-semibold mb-1">
-                                <%= t.lovart_api_page.related.items[1].title %>
-                            </h3>
-                            <p class="text-xs text-neutral mb-2">
-                                <%= t.lovart_api_page.related.items[1].desc %>
-                            </p>
-                            <span class="text-primary text-sm font-medium">
-                                <%= t.lovart_api_page.related.items[1].link_text %>
-                            </span>
+                        <a href="<%= link('lovart-api-key') %>" class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
+                            <h3 class="font-semibold mb-1"><%= page.related.items[1].title %></h3>
+                            <p class="text-xs text-neutral mb-2"><%= page.related.items[1].desc %></p>
+                            <span class="text-primary text-sm font-medium"><%= page.related.items[1].link_text %></span>
                         </a>
-                        <a href="<%= link('lovart-design-features') %>"
-                            class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
-                            <h3 class="font-semibold mb-1">
-                                <%= t.lovart_api_page.related.items[2].title %>
-                            </h3>
-                            <p class="text-xs text-neutral mb-2">
-                                <%= t.lovart_api_page.related.items[2].desc %>
-                            </p>
-                            <span class="text-primary text-sm font-medium">
-                                <%= t.lovart_api_page.related.items[2].link_text %>
-                            </span>
+                        <a href="<%= link('lovart-developer-options') %>" class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
+                            <h3 class="font-semibold mb-2"><%= page.related.items[2].title %></h3>
+                            <p class="text-xs text-neutral mb-2"><%= page.related.items[2].desc %></p>
+                            <span class="text-primary text-sm font-medium"><%= page.related.items[2].link_text %></span>
                         </a>
-                        <a href="<%= link('lovart-ai-code') %>"
-                            class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
-                            <h3 class="font-semibold mb-1">
-                                <%= t.lovart_api_page.related.items[3].title %>
-                            </h3>
-                            <p class="text-xs text-neutral mb-2">
-                                <%= t.lovart_api_page.related.items[3].desc %>
-                            </p>
-                            <span class="text-primary text-sm font-medium">
-                                <%= t.lovart_api_page.related.items[3].link_text %>
-                            </span>
+                        <a href="<%= link('lovart-ai-code') %>" class="block p-5 rounded-xl border border-neutral-light/30 hover:shadow-md hover:border-primary/30 transition-all text-center">
+                            <h3 class="font-semibold mb-1"><%= page.related.items[3].title %></h3>
+                            <p class="text-xs text-neutral mb-2"><%= page.related.items[3].desc %></p>
+                            <span class="text-primary text-sm font-medium"><%= page.related.items[3].link_text %></span>
                         </a>
                     </div>
                 </div>
@@ -474,35 +242,10 @@
 
         <%- include('partials/footer') %>
 
-            <style>
-                .tab-btn.active {
-                    border-color: rgb(var(--color-primary));
-                    color: rgb(var(--color-primary));
-                }
-
-                .tab-pane {
-                    opacity: 0;
-                    transition: opacity 0.3s ease-in-out;
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    pointer-events: none;
-                }
-
-                .tab-pane.active {
-                    opacity: 1;
-                    position: relative;
-                    pointer-events: auto;
-                }
-            </style>
-
             <script>
                 document.addEventListener('DOMContentLoaded', () => {
-                    // Header/Footer Initialization
                     const currentYearSpan = document.getElementById('currentYear');
                     if (currentYearSpan) currentYearSpan.textContent = new Date().getFullYear();
-
                     const mobileMenuButton = document.getElementById('mobile-menu-button');
                     const mobileMenu = document.getElementById('mobile-menu');
                     if (mobileMenuButton && mobileMenu) {
@@ -510,41 +253,6 @@
                             mobileMenu.classList.toggle('hidden');
                         });
                     }
-
-                    const tabs = document.querySelectorAll('.tab-btn');
-                    const contents = document.querySelectorAll('.tab-pane');
-
-                    tabs.forEach(tab => {
-                        tab.addEventListener('click', () => {
-                            tabs.forEach(t => t.classList.remove('active'));
-                            contents.forEach(c => {
-                                c.classList.remove('active');
-                                c.classList.add('hidden');
-                            });
-
-                            tab.classList.add('active');
-                            const target = document.getElementById(tab.dataset.tab);
-                            if (target) {
-                                target.classList.remove('hidden');
-                                // Small timeout to allow display:block to apply before opacity transition
-                                setTimeout(() => target.classList.add('active'), 10);
-                            }
-                        });
-                    });
-
-                    // Scroll animation observer
-                    const scrollObserver = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('is-visible');
-                                scrollObserver.unobserve(entry.target);
-                            }
-                        });
-                    }, { threshold: 0.1 });
-
-                    document.querySelectorAll('.section-animate').forEach(section => {
-                        scrollObserver.observe(section);
-                    });
                 });
             </script>
 

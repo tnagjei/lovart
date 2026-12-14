@@ -1678,12 +1678,12 @@
     },
     "lovart_ai_code_page": {
         "seo": {
-            "title": "Lovart 開発者向け | AI Code 連携ガイド",
+            "title": "Lovart AI Code と GitHub：開発者ワークフローとオープンソース",
             "description": "開発者向けLovart AI Code情報：AI機能、実装方針、技術資料、連携アイデアをまとめて確認。今すぐチェック。",
             "keywords": "lovart for developers, lovart api, lovart sdk, ai design api, integrate lovart, lovart developer platform, lovart ai code"
         },
         "hero": {
-            "title": "Lovart AI 開発者向け統合ガイド",
+            "title": "Lovart AI Code と GitHub：開発者ワークフロー（プロモコードではありません）",
             "description": "このページは実装方針のガイドです。エンドポイントやパラメータの詳細は Lovart API リファレンスページを参照してください。",
             "badges": [
                 "API リファレンス: Available",
@@ -1826,18 +1826,18 @@
     },
     "lovart_api_page": {
         "seo": {
-            "title": "Lovart API ドキュメント | AIデザインAPIとSDK",
-            "description": "Lovart APIドキュメントでREST APIとSDKを使ったAIデザイン機能の統合方法を確認。今すぐ開発を開始。",
+            "title": "Lovart API の状況とドキュメント 2026：開発者が確認できること",
+            "description": "Lovart API ドキュメントと公式アクセス先 lovart.ai/tools/ai-api-access を独立確認し、確認済みと未確認の違い、2026年の開発者向け代替案をまとめます。",
             "keywords": "Lovart API, AI design API, design SDK, API documentation, Lovart ai api, integration guide"
         },
         "hero": {
-            "title": "Lovart API Documentation",
-            "description": "Integrate powerful AI design capabilities into your applications with our comprehensive RESTful API and SDKs.",
+            "title": "Lovart API ドキュメントとアクセス状況（2026）",
+            "description": "Lovart は lovart.ai/tools/ai-api-access に公式 API ページを掲載していますが、公開 REST エンドポイント、セルフサービス API キー、公式 SDK ドキュメントは独立して確認できていません。",
             "badges": [
-                "🚀 RESTful API",
-                "📚 Multiple SDKs",
-                "🔒 Secure Authentication",
-                "📊 Real-time Processing"
+                "公式アクセスページ：lovart.ai/tools/ai-api-access",
+                "公開エンドポイント：独立確認できていません",
+                "セルフサービス API キー：未確認",
+                "独立したステータス確認"
             ]
         },
         "quick_start": {
@@ -1859,7 +1859,7 @@
         "auth": {
             "title": "Authentication",
             "key_auth_title": "API Key Authentication",
-            "desc": "All API requests require authentication using your API key. Include your API key in the Authorization header:",
+            "desc": "セルフサービス API キーや公開の認証方法が存在することは独立して確認できませんでした。最新情報は公式 API アクセスページでご確認ください。",
             "security_note_title": "Security Note:",
             "security_note": "Keep your API key secure and never expose it in client-side code."
         },
@@ -2063,28 +2063,20 @@
             "title": "Lovart APIに関するよくある質問",
             "items": [
                 {
-                    "q": "Lovart APIは何に使えますか？",
-                    "a": "Lovart APIは、画像生成、画像編集、ビデオ作成、テンプレートベースのワークフローなど、AIを活用したデザイン機能へのプログラムによるアクセスを可能にします。AIデザイン機能を統合したい開発者や企業向けに設計されています。"
+                    "q": "Lovart の公式 API ドキュメントはありますか？",
+                    "a": "Lovart には lovart.ai/tools/ai-api-access に API ページがあります。有料アカウントなしで利用できる完全な公開 API リファレンスがあるかどうかは、独立して確認できませんでした。"
                 },
                 {
-                    "q": "Lovart APIの料金はいくらですか？",
-                    "a": "Lovart APIは複数のサブスクリプションプランで利用可能です。Starterプランは月額$9から、1,200高速クレジットが含まれます。上位プラン——Basic（$29）、Pro（$49）、Ultimate（$99）——では、より多くのクレジットと優先処理が提供されます。"
+                    "q": "Lovart に開発者ポータルはありますか？",
+                    "a": "専用の公開開発者ポータルが存在することは確認できませんでした。最も近い公式リソースは lovart.ai/tools/ai-api-access です。"
                 },
                 {
-                    "q": "Lovart APIに無料プランはありますか？",
-                    "a": "はい、Lovartは限られたクレジットでプラットフォームのコアAIデザイン機能を体験できる無料プランを提供しています。いつでも有料プランにアップグレードして追加アクセスを取得できます。"
+                    "q": "lovart.info は Lovart 公式のドキュメントサイトですか？",
+                    "a": "いいえ。lovart.info は独立した情報リソースで、Lovart と提携していません。公式ドキュメントは lovart.ai をご覧ください。"
                 },
                 {
-                    "q": "Lovart APIはどのAIモデルに対応していますか？",
-                    "a": "Lovart APIは、Flux、Stable Diffusion、独自モデルなど、複数の最先端AIモデルに対応しており、幅広いビジュアルスタイルと品質レベルを提供します。"
-                },
-                {
-                    "q": "Lovart APIで生成した画像を商用利用できますか？",
-                    "a": "はい、すべての有料プランに商用利用権が含まれています。生成した画像やビデオをビジネスプロジェクト、マーケティング素材、クライアント納品物に使用できます。"
-                },
-                {
-                    "q": "Lovart APIにはどうやってアクセスしますか？",
-                    "a": "Lovart APIはlovart.aiのWebプラットフォームおよび公式Discord Botからアクセスできます。プラットフォームにアクセスしてアカウントを作成し、利用可能な機能を探索してください。"
+                    "q": "Lovart には OpenAPI または Swagger 仕様がありますか？",
+                    "a": "Lovart の公開 OpenAPI / Swagger 仕様は見つけられず、確認もできませんでした。最新情報は lovart.ai/tools/ai-api-access でご確認ください。"
                 }
             ]
         },
@@ -2092,29 +2084,24 @@
             "title": "Lovart APIのその他のリソース",
             "items": [
                 {
-                    "title": "料金プラン",
-                    "desc": "Lovart APIのサブスクリプションプランを比較",
-                    "link_text": "料金を見る →"
+                    "title": "Lovart API 料金",
+                    "desc": "確認済みの API アクセス料金と、確認先",
+                    "link_text": "料金ステータスを見る →"
                 },
                 {
-                    "title": "無料プラン",
-                    "desc": "Lovart APIを無料で体験",
-                    "link_text": "無料で始める →"
+                    "title": "Lovart API キー",
+                    "desc": "セルフサービス API キーが利用可能か、未確認の点は何か",
+                    "link_text": "キー状況を確認 →"
                 },
                 {
-                    "title": "デザイン機能",
-                    "desc": "Lovart AIのすべてのデザインツールを探索",
-                    "link_text": "機能を見る →"
+                    "title": "開発者向け選択肢",
+                    "desc": "公開 API アクセスが未確認の場合のワークフローと代替案",
+                    "link_text": "選択肢を見る →"
                 },
                 {
-                    "title": "AI技術",
-                    "desc": "LovartのAI技術について詳しく",
-                    "link_text": "詳しく見る →"
-                },
-                {
-                    "title": "Lovart AI コード",
-                    "desc": "開発者向け技術統合ガイド",
-                    "link_text": "コードガイド →"
+                    "title": "Lovart AI Code",
+                    "desc": "開発者ワークフローと GitHub／オープンソースの状況",
+                    "link_text": "AI Code ガイド →"
                 }
             ]
         }

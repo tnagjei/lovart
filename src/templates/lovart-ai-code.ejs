@@ -38,6 +38,17 @@ const page = t.lovart_ai_code_page;
                             style="animation-delay: 0.2s;">
                             <%= page.hero.description %>
                         </p>
+                        <p class="text-center text-neutral text-sm max-w-3xl mx-auto mb-8 animate-fade-in-up" style="animation-delay: 0.25s;">
+                            <% if (lang === 'zh') { %>
+                            想要邀请码或优惠码？请看我们的 <a href="<%= link('lovart-code') %>" class="text-primary font-medium hover:underline">lovart code guide</a>。想要官方 API 状态或密钥？请查看 <a href="<%= link('lovart-api') %>" class="text-primary font-medium hover:underline">Lovart API 状态</a> 与 <a href="<%= link('lovart-api-key') %>" class="text-primary font-medium hover:underline">Lovart API Key</a>。
+                            <% } else if (lang === 'fr') { %>
+                            Vous cherchez un code d’invitation ou un code promo ? Consultez notre <a href="<%= link('lovart-code') %>" class="text-primary font-medium hover:underline">lovart code guide</a>. Vous cherchez le statut officiel de l’API ou les clés ? Consultez <a href="<%= link('lovart-api') %>" class="text-primary font-medium hover:underline">Lovart API Status</a> et <a href="<%= link('lovart-api-key') %>" class="text-primary font-medium hover:underline">Lovart API Key</a>.
+                            <% } else if (lang === 'ja') { %>
+                            招待コードやプロモコードをお探しですか？<a href="<%= link('lovart-code') %>" class="text-primary font-medium hover:underline">lovart code guide</a> をご覧ください。公式 API の状況やキーをお探しですか？<a href="<%= link('lovart-api') %>" class="text-primary font-medium hover:underline">Lovart API Status</a> と <a href="<%= link('lovart-api-key') %>" class="text-primary font-medium hover:underline">Lovart API Key</a> をご確認ください。
+                            <% } else { %>
+                            Looking for an invitation or promo code? See our <a href="<%= link('lovart-code') %>" class="text-primary font-medium hover:underline">lovart code guide</a>. Looking for official API status or keys? Check <a href="<%= link('lovart-api') %>" class="text-primary font-medium hover:underline">Lovart API Status</a> and <a href="<%= link('lovart-api-key') %>" class="text-primary font-medium hover:underline">Lovart API Key</a>.
+                            <% } %>
+                        </p>
 
                         <% if (page.hero.badges && page.hero.badges.length) { %>
                             <div class="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in-up" style="animation-delay: 0.3s;">
@@ -109,7 +120,7 @@ const page = t.lovart_ai_code_page;
                                             <% } %>
 
                                                 <div class="flex flex-wrap gap-3">
-                                                    <a href="<%= link('lovart-api-documentation') %>"
+                                                    <a href="<%= link('lovart-api') %>"
                                                         class="bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-dark transition-colors text-sm font-medium">
                                                         <%= page.api_integration.docs_link_text %>
                                                     </a>
@@ -190,7 +201,7 @@ const page = t.lovart_ai_code_page;
                                             <%= page.cta.desc %>
                                         </p>
                                         <div class="flex flex-wrap justify-center gap-4">
-                                            <a href="<%= link('lovart-api-documentation') %>"
+                                            <a href="<%= link('lovart-api') %>"
                                                 class="bg-primary text-white px-8 py-3 rounded-md hover:bg-primary-dark transition-colors text-lg font-medium">
                                                 <%= page.cta.primary_button %>
                                             </a>
@@ -228,7 +239,7 @@ const page = t.lovart_ai_code_page;
                                     <span class="text-xs text-indigo-400 mt-2 inline-block"><%= lang === 'zh' ? '阅读更多 →' : 'Read more →' %></span>
                                 </div>
                             </a>
-                            <a href="<%= link('lovart-api-documentation') %>"
+                            <a href="<%= link('lovart-api') %>"
                                class="group flex items-start gap-4 p-5 bg-white/5 border border-white/10 rounded-xl hover:bg-indigo-500/10 hover:border-indigo-400/40 transition-all">
                                 <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
                                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>

@@ -2012,12 +2012,12 @@
     },
     "lovart_ai_code_page": {
         "seo": {
-            "title": "Lovart 开发者中心 | AI Code 与集成指南",
+            "title": "Lovart AI Code 与 GitHub：开发者工作流与开源",
             "description": "面向开发者的 Lovart AI Code 指南：了解 AI 能力、集成思路、示例与文档入口，加速产品落地。立即查看开发资源。",
             "keywords": "lovart for developers, lovart api, lovart sdk, ai design api, integrate lovart, lovart developer platform, lovart ai code"
         },
         "hero": {
-            "title": "Lovart AI 开发者集成指南",
+            "title": "Lovart AI Code 与 GitHub：开发者工作流（不是优惠码）",
             "description": "本页用于帮助开发者规划 Lovart 接入路径。接口字段与参数细节请查看 API 文档页，本页聚焦接入策略与落地顺序。",
             "badges": [
                 "API 文档：Available",
@@ -2185,18 +2185,18 @@
     },
     "lovart_api_page": {
         "seo": {
-            "title": "Lovart API 文档 | AI 设计 API 与 SDK 集成",
-            "description": "查阅 Lovart API 文档，使用 REST API 与 SDK 集成 AI 设计能力，快速实现生成、编辑与自动化流程。立即开始接入。",
+            "title": "Lovart API 状态与文档 2026：开发者可核实什么",
+            "description": "独立核查 Lovart API 文档与官方访问入口 lovart.ai/tools/ai-api-access，区分已证实与未证实信息，并整理 2026 年开发者备选方案。",
             "keywords": "Lovart API, AI design API, design SDK, API documentation, Lovart ai api, integration guide"
         },
         "hero": {
-            "title": "Lovart API Documentation",
-            "description": "Integrate powerful AI design capabilities into your applications with our comprehensive RESTful API and SDKs.",
+            "title": "Lovart API 文档与访问状态（2026）",
+            "description": "Lovart 列出了官方 API 页面 lovart.ai/tools/ai-api-access，但公开 REST 接口、自助 API Key 与官方 SDK 文档均未得到独立证实。",
             "badges": [
-                "🚀 RESTful API",
-                "📚 Multiple SDKs",
-                "🔒 Secure Authentication",
-                "📊 Real-time Processing"
+                "官方访问页：lovart.ai/tools/ai-api-access",
+                "公开接口：未独立证实",
+                "自助 API Key：未证实",
+                "独立状态核查"
             ]
         },
         "quick_start": {
@@ -2218,7 +2218,7 @@
         "auth": {
             "title": "Authentication",
             "key_auth_title": "API Key Authentication",
-            "desc": "All API requests require authentication using your API key. Include your API key in the Authorization header:",
+            "desc": "我们无法独立证实自助 API Key 或公开的身份验证方式是否存在。请以官方 API 访问页的最新说明为准。",
             "security_note_title": "Security Note:",
             "security_note": "Keep your API key secure and never expose it in client-side code."
         },
@@ -2422,28 +2422,20 @@
             "title": "Lovart API 常见问题",
             "items": [
                 {
-                    "q": "Lovart API 有什么用途？",
-                    "a": "Lovart API 提供对 AI 设计功能的编程访问，包括图像生成、图像编辑、视频创建和基于模板的工作流。它专为希望集成 AI 设计能力的开发者和企业设计。"
+                    "q": "Lovart 有官方 API 文档吗？",
+                    "a": "Lovart 在 lovart.ai/tools/ai-api-access 有 API 页面。我们无法独立确认是否存在无需付费账户即可访问的完整公开 API 参考文档。"
                 },
                 {
-                    "q": "Lovart API 的价格是多少？",
-                    "a": "Lovart API 提供多种订阅套餐。入门套餐起价 $9/月，包含 1,200 个快速积分。更高级别——基础版 ($29)、专业版 ($49) 和旗舰版 ($99)——提供更多积分和优先处理。"
+                    "q": "Lovart 有开发者门户（Developer Portal）吗？",
+                    "a": "我们无法确认是否存在独立的公开开发者门户。目前最接近的官方资源是 lovart.ai/tools/ai-api-access。"
                 },
                 {
-                    "q": "Lovart API 有免费套餐吗？",
-                    "a": "有，Lovart 提供免费版本，用户可以使用有限积分探索平台的核心 AI 设计功能。您可以随时升级到付费套餐获得更多访问权限。"
+                    "q": "lovart.info 是 Lovart 官方文档站吗？",
+                    "a": "不是。lovart.info 是独立的第三方资讯站，与 Lovart 无关。如需官方文档，请访问 lovart.ai。"
                 },
                 {
-                    "q": "Lovart API 支持哪些 AI 模型？",
-                    "a": "Lovart API 支持多种前沿 AI 模型，包括 Flux、Stable Diffusion 和专有模型，为用户提供多样的视觉风格和质量选择。"
-                },
-                {
-                    "q": "Lovart API 生成的图像可以商用吗？",
-                    "a": "可以，所有付费套餐均包含商业使用权。您可以将生成的图像和视频用于商业项目、营销材料和客户交付物。"
-                },
-                {
-                    "q": "如何访问 Lovart API？",
-                    "a": "Lovart API 可通过 lovart.ai 网页平台和官方 Discord Bot 访问。请访问平台创建账户并探索可用功能。"
+                    "q": "Lovart 有 OpenAPI 或 Swagger 规范吗？",
+                    "a": "我们未能找到或核实 Lovart 是否有可公开获取的 OpenAPI 或 Swagger 规范。请查看 lovart.ai/tools/ai-api-access 获取最新信息。"
                 }
             ]
         },
@@ -2451,29 +2443,24 @@
             "title": "探索更多 Lovart API 资源",
             "items": [
                 {
-                    "title": "价格方案",
-                    "desc": "比较 Lovart API 订阅套餐",
-                    "link_text": "查看价格 →"
+                    "title": "Lovart API 定价",
+                    "desc": "哪些 API 访问费用已证实、应去哪里核查",
+                    "link_text": "查看定价状态 →"
                 },
                 {
-                    "title": "免费版",
-                    "desc": "免费体验 Lovart API",
-                    "link_text": "免费开始 →"
+                    "title": "Lovart API Key",
+                    "desc": "自助 API Key 是否可用，哪些信息仍未证实",
+                    "link_text": "查看 Key 状态 →"
                 },
                 {
-                    "title": "设计功能",
-                    "desc": "探索所有 Lovart AI 设计工具",
-                    "link_text": "查看功能 →"
+                    "title": "开发者备选方案",
+                    "desc": "公开 API 访问未证实时的工作流与替代路线",
+                    "link_text": "查看备选方案 →"
                 },
                 {
-                    "title": "AI 技术",
-                    "desc": "了解 Lovart 的 AI 技术",
-                    "link_text": "了解更多 →"
-                },
-                {
-                    "title": "Lovart AI 代码",
-                    "desc": "面向开发者的技术集成指南",
-                    "link_text": "查看代码指南 →"
+                    "title": "Lovart AI Code",
+                    "desc": "开发者工作流与 GitHub／开源现状",
+                    "link_text": "查看 AI Code 指南 →"
                 }
             ]
         }
@@ -6062,7 +6049,7 @@
             "title": "其他开发者资源",
             "items": [
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API 文档",
                     "desc": "Lovart 现有哪些官方开发者文档？"
                 },
@@ -6285,7 +6272,7 @@
                     "desc": "如何获取 Lovart API 访问权限。"
                 },
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API 文档",
                     "desc": "现有哪些官方文档可供参考。"
                 },
@@ -6394,7 +6381,7 @@
                     "desc": "如何获取 Lovart API 访问权限。"
                 },
                 {
-                    "slug": "lovart-api-documentation",
+                    "slug": "lovart-api",
                     "title": "API 文档",
                     "desc": "现有哪些官方文档可供参考。"
                 },
