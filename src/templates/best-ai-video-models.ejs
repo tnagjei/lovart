@@ -1,0 +1,243 @@
+<%# input: static comparison data checked 2026-12-14 (Higgsfield Arena page values + BytePlus official pricing) %>
+<%# output: /best-ai-video-models English comparison page (SSR table, 8 models x 13 columns) %>
+<%# pos: independent comparison page (update this comment and src/README.md when changing file role) %>
+<%
+const pageSeo = {
+    title: 'Best AI Video Models (2026): Quality Scores vs 10-Second Cost',
+    description: 'Compare 8 AI video generation models by Higgsfield Arena quality score and cost per 10-second clip, with official price sources and check dates on every row.',
+    keywords: ''
+};
+const breadcrumbItems = [
+    { name: t.nav.home, href: link('/') },
+    { name: 'Best AI Video Models', href: canonicalUrl }
+];
+const CHECKED_AT = '2026-12-14';
+const ARENA_URL = 'https://higgsfield.ai/arena';
+const models = [
+    {
+        model: 'Happy Wan', provider: 'Alibaba (listed as "happy-wan" on the arena page)',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://wan.video/', sourceNote: 'Vendor site - no price list found at check',
+        credits: 20, costUsd: '$0.98', score: 1197,
+        note: 'Highest arena score in this set; a mid-range 20 credits on Higgsfield.',
+        conflict: 'None recorded. Arena credit basis (duration/resolution) is not stated.'
+    },
+    {
+        model: 'Seedance 2.5', provider: 'ByteDance',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: '$2.31 per 10s at 720p (official $0.231/sec; $1.156 per 5s)',
+        sourceUrl: 'https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing',
+        sourceNote: 'BytePlus ModelArk official pricing (also listed in CNY via Volcengine Ark)',
+        credits: 80, costUsd: '$3.93', score: 1142,
+        note: 'The only row with a verified official per-second price; also the priciest platform row here.',
+        conflict: 'Arena embed lists 80 credits vs 70 credits (720p) in Higgsfield\'s own guide.'
+    },
+    {
+        model: 'Seedance 2.0', provider: 'ByteDance',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing',
+        sourceNote: 'Vendor pricing docs - a 2.0 price was not verified there at check',
+        credits: 60, costUsd: '$2.95', score: 1038,
+        note: 'Third by arena score; most arena votes of the eight (50,568).',
+        conflict: 'A third-party $0.216/sec figure circulates but is not an official ByteDance price - not used here.'
+    },
+    {
+        model: 'MAGI-2', provider: 'sandai',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://sand.ai/', sourceNote: 'Vendor site - no price list found at check',
+        credits: 12.5, costUsd: '$0.61', score: 1032,
+        note: 'Second-cheapest platform row, with a mid-table arena score.',
+        conflict: 'Arena embed lists 12.5 credits vs 25 credits in Higgsfield\'s own guide.'
+    },
+    {
+        model: 'Wan 3.0', provider: 'wan',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://wan.video/', sourceNote: 'Vendor site - no price list found at check',
+        credits: 15, costUsd: '$0.74', score: 964,
+        note: 'Third-lowest platform cost here (15 credits).',
+        conflict: 'None recorded. Arena credit basis (duration/resolution) is not stated.'
+    },
+    {
+        model: 'FLUX 3.1 Video', provider: 'flux',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://bfl.ai/pricing', sourceNote: 'Vendor pricing page - lists image prices only, no video price at check',
+        credits: 36.25, costUsd: '$1.78', score: 933,
+        note: 'Fewest arena votes (11,286) of the eight, so its score carries the widest uncertainty.',
+        conflict: 'None recorded. Arena credit basis (duration/resolution) is not stated.'
+    },
+    {
+        model: 'Kling 4.0', provider: 'kling',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://app.klingai.com/global/membership/membership-plan',
+        sourceNote: 'Vendor membership page - no usable price list in the checked page at check',
+        credits: 37.5, costUsd: '$1.84', score: 885,
+        note: 'Higgsfield\'s guide example prices this model at 37.5 credits for 1080p.',
+        conflict: 'Guide example basis is 1080p, while the arena embed does not state its resolution basis.'
+    },
+    {
+        model: 'MiniMax H3', provider: 'minimax',
+        maxResolution: 'Not verified', maxDuration: 'Not verified',
+        price10s: 'Official price not published in checked sources - platform credits only',
+        sourceUrl: 'https://www.minimax.io/price', sourceNote: 'Vendor pricing page - no usable price list in the checked page at check',
+        credits: 10, costUsd: '$0.49', score: 810,
+        note: 'Cheapest row in this table (10 credits) and the lowest arena score.',
+        conflict: 'None recorded. Arena credit basis (duration/resolution) is not stated.'
+    }
+];
+const webpageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': canonicalUrl + '#webpage',
+    url: canonicalUrl,
+    name: pageSeo.title,
+    description: pageSeo.description,
+    dateModified: CHECKED_AT,
+    inLanguage: 'en'
+};
+const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'AI video models compared by quality score and 10-second cost',
+    itemListElement: models.map(function (m, i) {
+        return {
+            '@type': 'ListItem',
+            position: i + 1,
+            item: { '@type': 'Thing', name: m.model, url: m.sourceUrl }
+        };
+    })
+};
+%>
+<!DOCTYPE html>
+<html lang="<%= lang %>" class="scroll-smooth">
+<head>
+    <%- include('partials/head', { pageSeo }) %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageSeo.title %></title>
+    <meta name="description" content="<%= pageSeo.description %>">
+    <meta name="keywords" content="">
+    <link rel="canonical" href="<%= canonicalUrl %>">
+    <%- include('partials/hreflang') %>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <%- include('partials/analytics') %>
+    <%- include('partials/schema-breadcrumb', { breadcrumbItems }) %>
+    <script type="application/ld+json"><%- JSON.stringify(webpageSchema) %></script>
+    <script type="application/ld+json"><%- JSON.stringify(itemListSchema) %></script>
+</head>
+<body class="bg-neutral-light text-neutral-dark antialiased">
+<%- include('partials/header') %>
+<%- include('partials/breadcrumb', { breadcrumbItems }) %>
+<main>
+    <section class="bg-white py-16 lg:py-24 border-b border-neutral/10">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-4">Independent comparison - prices checked December 14, 2026</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-neutral-dark mb-5">Best AI Video Models (2026): Quality Score vs 10-Second Cost</h1>
+            <p class="text-lg text-neutral leading-relaxed max-w-3xl">This AI video model comparison puts eight current video generation models side by side on two axes: a published quality score and the cost of one 10-second 720p clip. It is a static, monthly-updated reference page, not a vote, a benchmark we ran, or a ranking we computed ourselves.</p>
+            <p class="text-neutral leading-relaxed max-w-3xl mt-4">If you asked which single name is the best AI video model right now, the honest answer from this table is: it depends on your budget. The highest arena score and the cheapest clip belong to different models, and only one row currently has a verified official per-second price. Every number below links to its source and carries the date it was checked.</p>
+            <p class="text-sm text-neutral mt-4">lovart.info is an independent guide site and is not affiliated with Higgsfield, ByteDance, Alibaba, Kling, MiniMax, Black Forest Labs, or sand.ai. Scores and credits belong to their publishers; see "How to read this table" below.</p>
+        </div>
+    </section>
+
+    <section class="py-14 bg-neutral-light/40">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <h2 class="text-3xl font-bold text-neutral-dark mb-6">How to Read This Table</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <h3 class="font-bold text-neutral-dark mb-2">Quality score</h3>
+                    <p class="text-sm text-neutral leading-relaxed">The score is Higgsfield Arena's own blind head-to-head voting result (its page was updated Dec 14, 2026 in our check). It is quoted - not re-run - and it measures voter preference on that platform, not lab quality.</p>
+                </article>
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <h3 class="font-bold text-neutral-dark mb-2">Cost on Higgsfield</h3>
+                    <p class="text-sm text-neutral leading-relaxed">Credits per clip are the values embedded in the Arena page. Dollar figures convert them at $0.0492 per credit (Higgsfield Plus at $59 for 1,200 credits, per Higgsfield's pricing blog). The arena page does not state whether its credit figures assume 10 seconds or a specific resolution.</p>
+                </article>
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <h3 class="font-bold text-neutral-dark mb-2">Official price</h3>
+                    <p class="text-sm text-neutral leading-relaxed">Only prices we could verify on an official vendor page are shown as numbers. Where no official price was published in the checked sources, the cell says so instead of repeating a third-party estimate. Seedance 2.5 is the one verified case here (BytePlus ModelArk).</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <h2 class="text-3xl font-bold text-neutral-dark mb-3">AI Video Generation Models Compared</h2>
+            <p class="text-neutral leading-relaxed mb-8 max-w-4xl">Eight models, checked <%= CHECKED_AT %>. Rows are ordered by Higgsfield Arena score, highest first. "Not verified" means the checked sources for this update did not publish a usable maximum resolution or duration figure, so we show a dash rather than a guess.</p>
+            <div class="overflow-x-auto rounded-lg border border-neutral/10">
+                <table class="min-w-full bg-white text-left text-sm">
+                    <thead>
+                        <tr>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Model</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Provider</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Max resolution</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Max duration</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Official price per 10s 720p clip</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Price source</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Checked</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Higgsfield credits / clip</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Cost on Higgsfield (USD)</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Quality score</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Score source</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Note</th>
+                            <th class="p-3 font-semibold border-b border-neutral/10">Conflict flag</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% models.forEach(function (m) { %>
+                        <tr class="border-b border-neutral-light/50 align-top">
+                            <td class="p-3 font-semibold text-neutral-dark"><%= m.model %></td>
+                            <td class="p-3 text-neutral"><%= m.provider %></td>
+                            <td class="p-3 text-neutral"><%= m.maxResolution %></td>
+                            <td class="p-3 text-neutral"><%= m.maxDuration %></td>
+                            <td class="p-3 text-neutral"><%= m.price10s %></td>
+                            <td class="p-3"><a href="<%= m.sourceUrl %>" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline"><%= m.sourceUrl %></a><br><span class="text-xs text-neutral"><%= m.sourceNote %></span></td>
+                            <td class="p-3 text-neutral"><%= CHECKED_AT %></td>
+                            <td class="p-3 text-neutral"><%= m.credits %></td>
+                            <td class="p-3 text-neutral"><%= m.costUsd %></td>
+                            <td class="p-3 font-semibold text-neutral-dark"><%= m.score %></td>
+                            <td class="p-3"><a href="<%= ARENA_URL %>" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Higgsfield Arena</a><br><span class="text-xs text-neutral">Its own blind-vote score; page updated Dec 14, 2026</span></td>
+                            <td class="p-3 text-neutral"><%= m.note %></td>
+                            <td class="p-3 text-neutral"><%= m.conflict %></td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-sm text-neutral mt-4 leading-relaxed">Dollar conversions use $0.0492 per credit throughout (e.g. 80 credits = $3.93, 10 credits = $0.49). Seedance 2.5's official price ($2.31 per 10 seconds at 720p) comes from BytePlus ModelArk pricing at $0.231/sec; the same model is also listed in CNY on Volcengine Ark. Platform prices can be lower than direct API prices or higher - they bundle access, interfaces, and support, so treat the two cost columns as different questions.</p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-amber-50 border-y border-amber-200">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-amber-950 mb-4">Known Conflicts and Gaps</h2>
+            <ul class="space-y-3 text-amber-900 leading-relaxed list-disc pl-5">
+                <li><strong>MAGI-2 credits disagree:</strong> the Arena page embeds 12.5 credits per clip, while Higgsfield's own pricing guide example lists 25 credits for a 10-second clip. We show the Arena embed value and flag the conflict instead of picking one silently.</li>
+                <li><strong>Seedance 2.5 credits disagree:</strong> the Arena embed lists 80 credits, while the same Higgsfield guide lists 70 credits at 720p. Its official API price is separate and verified ($0.231/sec on BytePlus).</li>
+                <li><strong>Seedance 2.0 third-party figure not adopted:</strong> a $0.216/sec number circulates on third-party pages. It is not an official ByteDance price in our checked sources, so the official-price cell stays "not published".</li>
+                <li><strong>Credit basis unstated:</strong> the Arena page does not say whether its per-clip credits assume 10 seconds or a particular resolution. Cross-model credit comparisons should be read with that caveat.</li>
+                <li><strong>Resolution and duration not verified:</strong> the sources checked for this update did not publish usable maximum values for these models, so those two columns show "Not verified" rather than estimates.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-neutral-dark mb-6">Short Answers</h2>
+            <div class="space-y-4">
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">What is the best AI video model right now?</summary><p class="mt-3 text-neutral leading-relaxed">By Higgsfield Arena's blind-vote score, Happy Wan leads this set (1197). By lowest platform cost, MiniMax H3 is cheapest (10 credits, about $0.49 on Higgsfield). "Best" therefore depends on whether you weight voter preference or clip cost - this page shows both instead of merging them into one verdict.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Which model is cheapest for a 10-second clip?</summary><p class="mt-3 text-neutral leading-relaxed">On Higgsfield credits, MiniMax H3 is lowest at 10 credits (about $0.49), followed by MAGI-2 at 12.5 credits - subject to the credit-basis caveat above. The only verified official API price in this table is Seedance 2.5 at $2.31 per 10 seconds (720p) via BytePlus.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">How often is this comparison updated?</summary><p class="mt-3 text-neutral leading-relaxed">Monthly. Official prices and platform credits change often, so every row carries the date it was checked (December 14, 2026 for this edition). Treat older copies of these numbers elsewhere with suspicion.</p></details>
+            </div>
+            <p class="text-sm text-neutral mt-8">Primary sources: <a href="https://higgsfield.ai/arena" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Higgsfield Arena</a>, <a href="https://higgsfield.ai/blog/higgsfield-pricing-explained" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Higgsfield pricing blog</a>, <a href="https://geo.higgsfield.ai/higgsfield-ai-pricing-guide" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Higgsfield pricing guide</a>, <a href="https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">BytePlus ModelArk pricing</a>, and <a href="https://docs.volcengine.com/docs/ark/model-pricing?lang=zh" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Volcengine Ark pricing</a>. Considering a design workflow around these models? See our <a href="<%= link('/lovart-ai-video') %>" class="text-primary font-semibold">Lovart AI Video guide</a>.</p>
+        </div>
+    </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

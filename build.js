@@ -88,6 +88,7 @@ const pageLangMap = {
     'lovart-vs-canva':          ['en'],
     'lovart-vs-nano-banana':    ['en'],
     'lovart-vs-weavy':          ['en'],
+    'best-ai-video-models':     ['en'],
 };
 
 const config = {
