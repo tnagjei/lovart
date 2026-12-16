@@ -1,10 +1,10 @@
 <%# input: static prompt-library data plus build helpers from build.js %>
-<%# output: /lovart-prompt-library guide page with copy-ready prompt cards %>
+<%# output: /lovart-prompt-library guide page with editable design briefs %>
 <%# pos: Prompts hub child page (update this comment and src/README.md when changing file role) %>
 <%
 const pageSeo = {
-    title: 'Lovart Prompt Library: 50 Copy-Ready Design Prompts',
-    description: 'Browse a Lovart prompt library for logos, brand kits, ads, product mockups, posters, and video concepts with safe copy-ready examples.',
+    title: 'Lovart Prompt Library: Editable Design Briefs & Fixes',
+    description: 'Browse editable Lovart prompt briefs for logos, brand kits, ads, mockups, and video storyboards, plus phrasing pitfalls to cut before generating.',
     keywords: ''
 };
 const breadcrumbItems = [
@@ -20,68 +20,53 @@ const categories = [
     ['Video Ad', 'Storyboards and motion-ready concepts'],
     ['Poster', 'Event, editorial, and campaign posters']
 ];
-const promptSeeds = [
-    ['Logo', 'AI startup', 'minimal geometric neural mark', 'cyan and violet gradient, clean vector style', 'no text, transparent background', 'busy gradients'],
-    ['Logo', 'artisan coffee shop', 'circular badge with cup and beans', 'warm sepia ink, hand drawn crest', 'print-ready badge', 'tiny unreadable text'],
-    ['Logo', 'wellness brand', 'leaf monogram with soft curves', 'sage green, ivory, calm spacing', 'flat vector icon', 'medical claims'],
-    ['Logo', 'gaming channel', 'shield icon with lightning shape', 'electric blue, charcoal, high contrast', 'mascot-ready mark', 'complex facial details'],
-    ['Logo', 'luxury skincare', 'thin-line interlocked monogram', 'champagne gold, white space, editorial', 'premium mark, no text', 'stock-looking crown'],
-    ['Logo', 'restaurant group', 'fork and flame symbol', 'terracotta, cream, modern bistro', 'square social avatar', 'photo textures'],
-    ['Logo', 'finance app', 'secure abstract vault mark', 'navy, mint accent, fintech minimalism', 'app icon safe', 'currency symbols'],
-    ['Logo', 'creative studio', 'abstract prism symbol', 'coral, cobalt, simple geometry', 'vector logo mark', 'too many shapes'],
-    ['Brand Kit', 'new SaaS product', 'brand identity board', 'clean tech typography, blue accent system', 'logo, palette, type scale', 'generic startup cliches'],
-    ['Brand Kit', 'local bakery', 'warm visual identity kit', 'cream paper, cocoa, hand-drawn packaging', 'labels, social tiles, menu card', 'overly ornate scripts'],
-    ['Brand Kit', 'fitness coach', 'energetic brand kit', 'black, lime, bold condensed typography', 'post templates and app badges', 'before-after claims'],
-    ['Brand Kit', 'eco marketplace', 'sustainable brand system', 'forest green, recycled paper texture, simple icons', 'web banner and packaging set', 'greenwashing copy'],
-    ['Brand Kit', 'B2B agency', 'premium service brand kit', 'charcoal, off-white, restrained accent color', 'proposal cover and social set', 'fake awards'],
-    ['Brand Kit', 'beauty launch', 'soft campaign identity', 'rose, pearl, editorial product styling', 'brand board and ad set', 'unverified ingredient claims'],
-    ['Brand Kit', 'mobile app', 'app launch identity', 'gradient icons, rounded UI cards, crisp typography', 'store graphics and splash screen', 'platform logos'],
-    ['Brand Kit', 'conference', 'event visual system', 'modular grid, bright accent palette, stage graphics', 'badge, poster, social pack', 'speaker names'],
-    ['Social Post', 'product launch', 'three-slide announcement carousel', 'bold headline system, product render focus', 'square and vertical crops', 'false urgency'],
-    ['Social Post', 'newsletter growth', 'LinkedIn carousel visual', 'clean editorial layout, data callouts', 'five cards with cover and CTA', 'invented numbers'],
-    ['Social Post', 'restaurant promo', 'limited menu post', 'warm food photography style, clear offer area', 'Instagram story format', 'fake discounts'],
-    ['Social Post', 'fitness program', 'challenge announcement', 'high-energy type, motion streaks, strong hierarchy', 'story and feed variants', 'body transformation guarantees'],
-    ['Social Post', 'SaaS feature', 'feature explanation carousel', 'UI screenshot placeholder, simple icons', 'six-step carousel', 'unsupported metrics'],
-    ['Social Post', 'podcast episode', 'guest quote card', 'studio portrait style, bold pull quote', 'square social card', 'fabricated quotes'],
-    ['Social Post', 'course launch', 'education promo carousel', 'calm academic palette, module cards', 'cover plus lesson cards', 'income guarantees'],
-    ['Social Post', 'nonprofit update', 'impact story visual', 'human-centered editorial layout', 'donor-safe post set', 'unverified impact stats'],
-    ['Product Mockup', 'coffee packaging', 'bag and label mockup', 'kraft paper, warm shadows, tabletop scene', 'front and side views', 'fake certification seals'],
-    ['Product Mockup', 'mobile app', 'phone screen mockup', 'clean iOS-style frame, soft gradient backdrop', 'three screen sequence', 'Apple branding'],
-    ['Product Mockup', 'skincare bottle', 'premium product render', 'matte glass, soft studio lighting', 'hero image and ad crop', 'medical promises'],
-    ['Product Mockup', 'book cover', 'launch mockup scene', 'hardcover, desk context, readable hierarchy', 'front cover and spread', 'bestseller labels'],
-    ['Product Mockup', 'SaaS dashboard', 'web dashboard preview', 'dark UI, chart placeholders, crisp cards', 'desktop and tablet mockups', 'real customer data'],
-    ['Product Mockup', 'event merch', 'shirt and tote mockup', 'minimal brand mark, natural fabric texture', 'front views and folded view', 'copyrighted slogans'],
-    ['Product Mockup', 'food delivery box', 'packaging system mockup', 'bold color blocks, clear logo zone', 'box, cup, sticker set', 'nutrition claims'],
-    ['Product Mockup', 'hardware gadget', 'product hero render', 'matte black device, clean reflections', 'landing page hero image', 'patent claims'],
-    ['Video Ad', 'app launch', '15-second storyboard', 'fast cuts, UI zooms, benefit-first captions', 'six frames, vertical format', 'guaranteed results'],
-    ['Video Ad', 'brand kit reveal', 'motion storyboard', 'logo to colors to social assets flow', 'nine storyboard panels', 'official endorsement claims'],
-    ['Video Ad', 'course promotion', 'short promo sequence', 'teacher intro, lesson preview, CTA frame', 'vertical ad storyboard', 'income claims'],
-    ['Video Ad', 'restaurant opening', 'local launch ad', 'food closeups, location card, warm lighting', 'story format storyboard', 'fake reviews'],
-    ['Video Ad', 'fitness app', 'feature demo ad', 'animated phone UI, progress visuals, clean captions', 'short-form storyboard', 'health guarantees'],
-    ['Video Ad', 'B2B webinar', 'professional teaser video', 'speaker card, agenda cards, registration CTA', 'LinkedIn ad storyboard', 'fake attendee count'],
-    ['Video Ad', 'fashion drop', 'campaign video storyboard', 'editorial cuts, product closeups, bold type', 'reel format', 'celebrity references'],
-    ['Video Ad', 'nonprofit campaign', 'awareness video concept', 'human story, donation CTA, respectful tone', '30-second storyboard', 'unverified claims'],
-    ['Poster', 'music event', 'gig poster layout', 'bold type, abstract sound waves, high contrast', 'print poster and square crop', 'artist names without permission'],
-    ['Poster', 'tech meetup', 'conference poster system', 'modular grid, speaker placeholder cards', 'A3 and social crop', 'fake sponsors'],
-    ['Poster', 'film screening', 'cinematic poster concept', 'moody lighting, single hero object', 'print-ready poster', 'movie studio marks'],
-    ['Poster', 'fitness challenge', 'event poster', 'bold athletic type, strong diagonal composition', 'gym wall and story crop', 'body claims'],
-    ['Poster', 'museum exhibit', 'editorial exhibition poster', 'large negative space, archival color palette', 'poster and invitation card', 'artist attribution claims'],
-    ['Poster', 'product sale', 'retail promo poster', 'clear offer block, product grid, bright accent', 'window poster and social crop', 'fake discounts'],
-    ['Poster', 'restaurant night', 'menu event poster', 'warm illustration, readable details, local feel', 'print poster', 'false awards'],
-    ['Poster', 'startup hiring', 'recruiting poster', 'clean office visual, role cards, bold CTA', 'poster and LinkedIn crop', 'salary promises'],
-    ['Poster', 'online workshop', 'education event poster', 'friendly illustration, module callouts, calm color', 'webinar cover', 'credential claims'],
-    ['Product Mockup', 'brand presentation', 'multi-asset mockup scene', 'logo, poster, phone, packaging on one board', 'portfolio hero image', 'client names']
+const faqItems = [
+    { q: 'Is this Lovart prompt library official?', a: 'No. lovart.info is an independent guide site. These briefs are starting structures built from public design practice, not Lovart internal templates.' },
+    { q: 'What should I replace before pasting a prompt into Lovart?', a: 'Every bracketed field: the asset type, the palette hex values, the audience noun, and the leave-out line. Swap the sample niche for yours last.' },
+    { q: 'Why do prompts with small text or discounts fail in image generators?', a: 'Image models draw letters as shapes. Below about 24px they guess, so prices, discount codes and long captions turn into broken glyphs.' },
+    { q: 'Should I use the prompt library, the prompt guide, or the prompt generator?', a: 'The guide teaches the formula, the generator assembles one prompt in a form, and this library gives 18 per-format briefs with the failure notes attached.' },
+    { q: 'Can I use outputs from these prompts for commercial client work?', a: 'The prompt text is free to adapt. Output rights, export formats and credit costs depend on your lovart.ai plan and terms, so check those before client work.' }
 ];
-const prompts = promptSeeds.map(function(seed, index) {
-    return {
-        id: index + 1,
-        category: seed[0],
-        bestFor: seed[1],
-        prompt: 'Create a ' + seed[2] + ' for ' + seed[1] + ', using ' + seed[3] + '. Output should be ' + seed[4] + '. Keep the composition original, polished, and consistent across brand assets.',
-        variables: 'brand name, audience, color palette, format, usage context',
-        avoid: seed[5]
-    };
-});
+function briefCard(brief) {
+    return '<article class="bg-neutral-light border border-neutral/10 rounded-lg p-5">' +
+        '<div class="flex items-center justify-between gap-4 mb-3"><p class="font-bold text-neutral-dark">' + brief.title + '</p>' +
+        '<button type="button" class="copy-prompt text-xs font-semibold text-primary border border-primary/30 rounded px-3 py-1 bg-white shrink-0" data-prompt="' + brief.prompt + '">Copy</button></div>' +
+        '<p class="font-mono text-sm leading-6 text-neutral-dark bg-white border border-neutral/10 rounded p-4">' + brief.prompt + '</p>' +
+        '<p class="mt-3 text-sm text-neutral">' + brief.fields + '</p>' +
+        '<p class="mt-2 text-sm text-neutral">' + brief.why + '</p></article>';
+}
+const briefsByCategory = [
+    { id: 'logo', heading: 'Logo Prompt Briefs', intro: 'Logo prompts fail when they ask for a wordmark, a gradient and 3D depth in one pass. Shrink that output to an avatar and the letters smear.', briefs: [
+        { title: 'Brief 1 · Flat mark, two shapes', prompt: 'Prompt: Flat vector mark for a [niche] studio, a circle and an angled bar, [primary hex] on white, no text, centered in a 1:1 frame.', fields: 'Fields to swap: the niche, the primary hex, the second shape if you want an arc or a triangle.', why: 'Why it matters: letters inside a small icon break first. Add the wordmark in a vector editor after you pick a mark.' },
+        { title: 'Brief 2 · Initial in negative space', prompt: 'Prompt: Single [letter] cut out of a solid [shape] block, [ink hex] on [paper hex], flat, no gradient, no shadow.', fields: 'Fields to swap: one letter only, the shape (arch, leaf, bolt), both hex values.', why: 'Why it matters: two letters turn into a knot at 32px. One letter survives.' },
+        { title: 'Brief 3 · Badge lockup', prompt: 'Prompt: Round badge for a [category] label, thick outer ring, three short words inside the ring, [ink hex] line art on [paper hex], no small print.', fields: 'Fields to swap: the category, the three ring words, the line weight.', why: 'Why it matters: ring text longer than three words wraps into fake glyphs. Keep initials or a year.' }
+    ]},
+    { id: 'brand-kit', heading: 'Brand Kit Prompt Briefs', intro: 'A brand kit brief is a set of rules, not one picture. Ask for six finished assets in one prompt and you get six half-finished ones.', briefs: [
+        { title: 'Brief 1 · Palette board', prompt: 'Prompt: Five flat color swatches in a row, [hex 1] to [hex 5], thin [ink hex] outlines, an empty label strip under each, white background, no text.', fields: 'Fields to swap: the five hex values, the outline color.', why: 'Why it matters: generated hex labels are usually wrong. Type the codes yourself under each block.' },
+        { title: 'Brief 2 · Type pairing sheet', prompt: 'Prompt: Type specimen sheet pairing [display face] and [text face], one sample line of six words, [ink hex] on [paper hex], generous margins, no extra captions.', fields: 'Fields to swap: the two typeface names, the six-word line.', why: 'Why it matters: long sample lines collapse into letter-shaped noise. Six words is the safe ceiling.' },
+        { title: 'Brief 3 · Stationery flat lay', prompt: 'Prompt: Top-down flat lay of a business card, an A4 letterhead and a tote bag, [paper hex] stock, one [ink hex] mark in the same corner of each, soft daylight, no printed copy.', fields: 'Fields to swap: paper color, mark color, which three items.', why: 'Why it matters: address blocks and phone numbers turn to scribble. Leave those areas blank.' }
+    ]},
+    { id: 'social-post', heading: 'Social Post Prompt Briefs', intro: 'Social briefs break on the caption. Ask for a full sentence at 1080px and the letters look fine until someone opens it on a phone.', briefs: [
+        { title: 'Brief 1 · Product hero, 4:5', prompt: 'Prompt: [product] on a [surface] at 4:5, three-word headline space at the top, [accent hex] shadow, clean negative space on the right, no small copy.', fields: 'Fields to swap: the product, the surface, the accent hex. Set the three headline words later.', why: 'Why it matters: headlines over five words blur at thumb size. Set type in the editor.' },
+        { title: 'Brief 2 · Carousel cover with one number', prompt: 'Prompt: Bold cover for a carousel about [topic], one large numeral [1-9] on the left third, [accent hex] shape behind it, [background hex] field, no other text.', fields: 'Fields to swap: the topic, the single digit, both hex values.', why: 'Why it matters: a two-digit number and a label collide. One digit reads at any size.' },
+        { title: 'Brief 3 · Quote card with an empty type area', prompt: 'Prompt: Quiet [mood] scene for a quote card, [subject] off-center, lower third left empty for type, [palette] muted tones, no lettering anywhere.', fields: 'Fields to swap: the mood, the subject, the palette.', why: 'Why it matters: generated quote text is unusable. Keep the lower third empty and set the quote yourself.' }
+    ]},
+    { id: 'product-mockup', heading: 'Product Mockup Prompt Briefs', intro: 'Mockup prompts go wrong when the label copy is invented. The bottle looks real and the ingredients list is gibberish.', briefs: [
+        { title: 'Brief 1 · Matte bottle', prompt: 'Prompt: [bottle shape] bottle with a [cap finish] cap on a plain [backdrop hex] backdrop, studio softbox from the left, label area blank, no printed text.', fields: 'Fields to swap: bottle shape, cap finish, backdrop hex.', why: 'Why it matters: ingredient lists come out as noise. Mock the label in a layout tool.' },
+        { title: 'Brief 2 · Apparel flat lay', prompt: 'Prompt: [garment] laid flat on [surface], chest print area masked blank in a [shape], natural folds, top light, [thread hex] stitching, no slogan.', fields: 'Fields to swap: the garment, the surface, the print shape, the stitching color.', why: 'Why it matters: slogans at chest scale turn into broken letters. Keep the print area empty.' },
+        { title: 'Brief 3 · Box at a three-quarter angle', prompt: 'Prompt: [category] box at a three-quarter angle, [panel hex] front panel left empty, [accent hex] edge, soft shadow to the right, no claims, no icons smaller than a thumbnail.', fields: 'Fields to swap: the category, the panel color, the accent.', why: 'Why it matters: small icons read as noise, and invented claims on packaging are a legal risk.' }
+    ]},
+    { id: 'video-ad', heading: 'Video Ad Prompt Briefs', intro: 'Video briefs need a frame budget. One prompt that asks for a hook, a demo and a call to action across 30 seconds gives you three unfinished scenes.', briefs: [
+        { title: 'Brief 1 · Six-second hook, 9:16', prompt: 'Prompt: Six-second vertical shot of [product action] on [surface], slow push-in, [light] from behind, 9:16, no on-screen text.', fields: 'Fields to swap: the action verb, the surface, the light direction.', why: 'Why it matters: two actions in six seconds read as one blur. Pick a single move.' },
+        { title: 'Brief 2 · Fifteen-second demo, 16:9', prompt: 'Prompt: Fifteen-second demo of hands using [product] on a [surface], medium close-up, [palette] tones, steady camera, no faces, no captions.', fields: 'Fields to swap: the product, the surface, the palette.', why: 'Why it matters: a face, hands and captions in one shot overloads the model. Drop two of the three.' },
+        { title: 'Brief 3 · Three storyboard stills', prompt: 'Prompt: Three separate stills for a [length]-second ad about [idea], same [palette], same [lighting], wide then close then product, no text, no motion blur.', fields: 'Fields to swap: the length, the idea, the palette and lighting.', why: 'Why it matters: one still cannot carry three beats of motion. Generate stills, then animate each.' }
+    ]},
+    { id: 'poster', heading: 'Poster Prompt Briefs', intro: 'Posters invite the worst text requests. A date, a venue, a lineup and a tagline in one image is four chances to fail.', briefs: [
+        { title: 'Brief 1 · Event poster with a blank date block', prompt: 'Prompt: A2 poster for a [event type], a large [shape] form in [color 1], an empty rectangle in the lower left for a date, [color 2] ground, no lettering.', fields: 'Fields to swap: the event type, the shape, the two colors.', why: 'Why it matters: generated dates are wrong almost every time. Reserve the block and set the date by hand.' },
+        { title: 'Brief 2 · Film-style key art', prompt: 'Prompt: Key art for a [genre] story about [subject], a small figure in a wide [environment], bottom third empty for a title, [palette], light grain, no text.', fields: 'Fields to swap: the genre, the subject, the environment, the palette.', why: 'Why it matters: titles set by the model break at poster scale. Leave 20% of the height free.' },
+        { title: 'Brief 3 · One-word type poster', prompt: 'Prompt: Poster built around the single word [word], [weight] weight, [ink hex] on [paper hex], tight margins, no second line, no image.', fields: 'Fields to swap: the word (eight letters at most), the weight, both hex values.', why: 'Why it matters: long words at display size run out of frame or lose letters. One short word only.' }
+    ]}
+];
 %>
 <!DOCTYPE html>
 <html lang="<%= lang %>" class="scroll-smooth">
@@ -98,6 +83,7 @@ const prompts = promptSeeds.map(function(seed, index) {
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <%- include('partials/analytics') %>
     <%- include('partials/schema-breadcrumb', { breadcrumbItems }) %>
+    <%- include('partials/schema-faq', { faqItems }) %>
 </head>
 <body class="bg-neutral-light text-neutral-dark antialiased">
 <%- include('partials/header') %>
@@ -106,11 +92,12 @@ const prompts = promptSeeds.map(function(seed, index) {
     <section class="bg-white py-16 lg:py-24 border-b border-neutral/10">
         <div class="container mx-auto px-6 max-w-5xl">
             <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-4">Independent prompt resource</p>
-            <h1 class="text-4xl md:text-5xl font-bold text-neutral-dark mb-5">Lovart Prompt Library for Logos, Brand Kits, Ads, and Product Visuals</h1>
-            <p class="text-lg text-neutral leading-relaxed max-w-3xl">Copy and adapt 50 Lovart prompt examples built from public prompt-writing patterns. These are not official Lovart internal templates, and they do not include hidden system prompts.</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-neutral-dark mb-5">Lovart Prompt Library: Editable Briefs &amp; Fix Checklist</h1>
+            <p class="text-lg text-neutral leading-relaxed max-w-3xl">A workable Lovart prompt names four things: the asset, the visual style, the color or material limit, and what to leave out. This independent library gives 18 editable design briefs across six formats, so you can drop in your own brand details without triggering the usual text and layout failures.</p>
+            <p class="text-lg text-neutral leading-relaxed max-w-3xl mt-4">These are starting structures, built from public design-brief practice. They are not Lovart internal templates, and this site is not lovart.ai.</p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <a href="<%= link('/lovart-prompt-guide') %>" class="px-5 py-3 rounded-lg bg-primary text-white font-semibold">Read prompt guide</a>
-                <a href="<%= link('/lovart-prompt-generator') %>" class="px-5 py-3 rounded-lg border border-primary text-primary font-semibold bg-white">Open generator</a>
+                <a href="<%= link('/lovart-prompt-guide') %>" class="px-5 py-3 rounded-lg bg-primary text-white font-semibold">Read the prompt formula guide</a>
+                <a href="<%= link('/lovart-prompt-generator') %>" class="px-5 py-3 rounded-lg border border-primary text-primary font-semibold bg-white">Build a custom prompt</a>
             </div>
         </div>
     </section>
@@ -120,7 +107,7 @@ const prompts = promptSeeds.map(function(seed, index) {
             <h2 class="text-3xl font-bold text-neutral-dark mb-6">Prompt Categories</h2>
             <div class="grid md:grid-cols-3 gap-4">
                 <% categories.forEach(function(category) { %>
-                <a href="#<%= category[0].toLowerCase().replace(/\\s+/g, '-') %>" class="block bg-white border border-neutral/10 rounded-lg p-5 hover:border-primary/40 transition-colors">
+                <a href="#<%= category[0].toLowerCase().replace(/\s+/g, '-') %>" class="block bg-white border border-neutral/10 rounded-lg p-5 hover:border-primary/40 transition-colors">
                     <h3 class="font-bold text-neutral-dark mb-2"><%= category[0] %></h3>
                     <p class="text-sm text-neutral"><%= category[1] %></p>
                 </a>
@@ -131,26 +118,37 @@ const prompts = promptSeeds.map(function(seed, index) {
 
     <section class="py-16 bg-white">
         <div class="container mx-auto px-6 max-w-6xl">
-            <div class="max-w-3xl mb-10">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-4">Copy-Ready Prompts</h2>
-                <p class="text-neutral leading-relaxed">Each card includes a prompt, best-use context, editable variables, and what to avoid. Use the copy button, then replace placeholders with your own brand details before using Lovart.</p>
+            <h2 class="text-3xl font-bold text-neutral-dark mb-4">Which Prompt Format Should You Pick?</h2>
+            <p class="text-neutral leading-relaxed mb-6 max-w-3xl">Pick the format by the file you need to hand over. A logo brief that also asks for a brand kit usually produces neither.</p>
+            <div class="overflow-x-auto">
+                <table class="compare-table w-full text-sm text-left border border-neutral/10">
+                    <thead><tr class="bg-neutral-light"><th scope="col" class="p-3 font-semibold">Format</th><th scope="col" class="p-3 font-semibold">Include in prompt</th><th scope="col" class="p-3 font-semibold">Leave out (common failure)</th><th scope="col" class="p-3 font-semibold">Related guide</th></tr></thead>
+                    <tbody>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Logo</td><td class="p-3">Asset type, one or two shapes, one ink plus one accent hex, &ldquo;no text&rdquo;</td><td class="p-3">Gradients, 3D depth, a tagline</td><td class="p-3"><a href="<%= link('/lovart-logo') %>" class="text-primary font-semibold hover:underline">/lovart-logo</a></td></tr>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Brand Kit</td><td class="p-3">Three to six named assets, palette hex list, typeface names</td><td class="p-3">Six finished layouts in one image</td><td class="p-3"><a href="<%= link('/lovart-brand-kit') %>" class="text-primary font-semibold hover:underline">/lovart-brand-kit</a></td></tr>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Social Post</td><td class="p-3">Aspect ratio, a three-word headline, one focal object</td><td class="p-3">Full captions, prices, handles</td><td class="p-3"><a href="<%= link('/lovart-prompt-guide') %>" class="text-primary font-semibold hover:underline">/lovart-prompt-guide</a></td></tr>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Product Mockup</td><td class="p-3">Product shape, material, backdrop color</td><td class="p-3">Label copy, ingredient lists, claims</td><td class="p-3"><a href="<%= link('/lovart-tutorial') %>" class="text-primary font-semibold hover:underline">/lovart-tutorial</a></td></tr>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Video Ad</td><td class="p-3">Shot list, seconds per shot, aspect ratio</td><td class="p-3">Dialogue, on-screen call to action</td><td class="p-3"><a href="<%= link('/lovart-tutorial') %>" class="text-primary font-semibold hover:underline">/lovart-tutorial</a></td></tr>
+                        <tr class="border-t border-neutral/10"><td class="p-3">Poster</td><td class="p-3">Size, event type, one type block, two colors</td><td class="p-3">Dates, lineups, sponsor logos</td><td class="p-3"><a href="<%= link('/lovart-prompt-guide') %>" class="text-primary font-semibold hover:underline">/lovart-prompt-guide</a></td></tr>
+                    </tbody>
+                </table>
             </div>
-            <% categories.forEach(function(category) { const categoryPrompts = prompts.filter(function(item) { return item.category === category[0]; }); %>
-            <div id="<%= category[0].toLowerCase().replace(/\\s+/g, '-') %>" class="mb-12">
-                <h3 class="text-2xl font-bold text-neutral-dark mb-5"><%= category[0] %> Prompts</h3>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-t border-neutral/10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="max-w-3xl mb-10">
+                <h2 class="text-3xl font-bold text-neutral-dark mb-4">Editable Prompt Briefs by Category</h2>
+                <p class="text-neutral leading-relaxed">Each brief is a structure, not a magic sentence. Change the bracketed fields, keep the leave-out line, and set your own type afterward.</p>
+            </div>
+            <% briefsByCategory.forEach(function(group) { %>
+            <div id="<%= group.id %>" class="mb-12">
+                <h3 class="text-2xl font-bold text-neutral-dark mb-3"><%= group.heading %></h3>
+                <p class="text-neutral leading-relaxed mb-5 max-w-3xl"><%= group.intro %></p>
                 <div class="grid md:grid-cols-2 gap-5">
-                    <% categoryPrompts.forEach(function(item) { %>
-                    <article class="bg-neutral-light border border-neutral/10 rounded-lg p-5">
-                        <div class="flex items-center justify-between gap-4 mb-3">
-                            <p class="text-xs uppercase tracking-wide text-primary font-semibold">Prompt <%= item.id %> · <%= item.bestFor %></p>
-                            <button type="button" class="copy-prompt text-xs font-semibold text-primary border border-primary/30 rounded px-3 py-1 bg-white" data-prompt="<%= item.prompt %>">Copy</button>
-                        </div>
-                        <p class="font-mono text-sm leading-6 text-neutral-dark bg-white border border-neutral/10 rounded p-4"><%= item.prompt %></p>
-                        <dl class="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
-                            <div><dt class="font-semibold text-neutral-dark">Variables</dt><dd class="text-neutral"><%= item.variables %></dd></div>
-                            <div><dt class="font-semibold text-neutral-dark">Avoid</dt><dd class="text-neutral"><%= item.avoid %></dd></div>
-                        </dl>
-                    </article>
+                    <% group.briefs.forEach(function(brief) { %>
+                    <%- briefCard(brief) %>
                     <% }); %>
                 </div>
             </div>
@@ -158,34 +156,36 @@ const prompts = promptSeeds.map(function(seed, index) {
         </div>
     </section>
 
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-neutral-light/40">
         <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="text-3xl font-bold text-neutral-dark mb-6">How to Adapt These Prompts</h2>
-            <div class="grid md:grid-cols-2 gap-5">
-                <article class="bg-neutral-light rounded-lg p-5"><h3 class="font-bold mb-2">Replace fields</h3><p class="text-sm text-neutral">Swap brand, audience, style, colors, output format, and avoid notes before using any prompt.</p></article>
-                <article class="bg-neutral-light rounded-lg p-5"><h3 class="font-bold mb-2">Keep claims empty</h3><p class="text-sm text-neutral">Do not add awards, discounts, statistics, endorsements, or legal claims unless you can verify them.</p></article>
-                <article class="bg-neutral-light rounded-lg p-5"><h3 class="font-bold mb-2">Match the asset</h3><p class="text-sm text-neutral">Use logo prompts for marks, product photo prompts for mockups, social ad prompts for campaigns, and video storyboard prompts for motion planning.</p></article>
-                <article class="bg-neutral-light rounded-lg p-5"><h3 class="font-bold mb-2">Label the result</h3><p class="text-sm text-neutral">Prompt performance remains pending because output can change by account, model state, input image, and product settings.</p></article>
+            <h2 class="text-3xl font-bold text-neutral-dark mb-4">Four Phrasing Mistakes That Ruin Design Prompts</h2>
+            <p class="text-neutral leading-relaxed mb-6">Most unusable outputs come from invented claims, tiny body copy, or two unrelated styles in one prompt.</p>
+            <div class="space-y-5">
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <p class="font-bold text-neutral-dark mb-2">Mistake 1: Writing the claim into the image.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark">❌ Award-winning #1 coffee brand badge with 4.9 stars and 2,000 reviews.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark mt-2">✅ Round badge, initials only, no claims. Add the award after you have the paperwork.</p>
+                    <p class="text-sm text-neutral mt-3">The model will invent a plausible badge and a fake star count. That is a legal problem, not a design problem.</p>
+                </article>
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <p class="font-bold text-neutral-dark mb-2">Mistake 2: Asking for tiny body copy.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark">❌ Include the full menu with prices and today's discount code.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark mt-2">✅ Leave a clean band at the bottom for pricing. Set the numbers in your layout tool.</p>
+                    <p class="text-sm text-neutral mt-3">Anything under roughly 24px is drawn as texture. Prices and codes come back as fake glyphs.</p>
+                </article>
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <p class="font-bold text-neutral-dark mb-2">Mistake 3: Two styles in one sentence.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark">❌ Minimal brutalist layout with baroque ornament and neon accents.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark mt-2">✅ Minimal layout, one ornament shape, two colors.</p>
+                    <p class="text-sm text-neutral mt-3">The model averages both styles and lands on neither. Name one style and one material.</p>
+                </article>
+                <article class="bg-white border border-neutral/10 rounded-lg p-5">
+                    <p class="font-bold text-neutral-dark mb-2">Mistake 4: Asking for a real logo.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark">❌ Recreate the [brand] logo exactly, same wordmark and spacing.</p>
+                    <p class="font-mono text-sm leading-6 text-neutral-dark mt-2">✅ Describe the mark you want in shapes and colors, then place your real logo in a vector editor.</p>
+                    <p class="text-sm text-neutral mt-3">Image models cannot reproduce a trademark, and a near-miss version is worse than none. The same rule covers partner logos and certification marks.</p>
+                </article>
             </div>
-        </div>
-    </section>
-
-    <section class="py-16 bg-amber-50 border-y border-amber-200">
-        <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="text-3xl font-bold text-amber-950 mb-4">How These Prompts Were Built</h2>
-            <p class="text-amber-900 leading-relaxed mb-4">This library is editorially created by lovart.info from public prompt-writing patterns: subject, style, format, brand constraints, and negative constraints. It is not official Lovart documentation.</p>
-            <p class="text-amber-900 leading-relaxed">Evidence label: <strong>pending</strong> for prompt performance, because outputs can vary by model state, account settings, source image, and current Lovart product behavior.</p>
-        </div>
-    </section>
-
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-6 max-w-4xl">
-            <h2 class="text-3xl font-bold text-neutral-dark mb-6">Video Walkthrough</h2>
-            <p class="text-neutral leading-relaxed mb-6">This video is included as a visual prompt workflow reference only. It does not verify prompt performance, commercial rights, or official Lovart template status.</p>
-            <div class="aspect-video bg-neutral-light rounded-lg overflow-hidden border border-neutral/10">
-                <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/jOIBTgYjkqE" title="Lovart prompt workflow walkthrough" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <p class="mt-4 text-sm text-neutral">Evidence label: <strong>youtube_embed</strong>. Use it for interface context, not factual proof.</p>
         </div>
     </section>
 
@@ -193,12 +193,19 @@ const prompts = promptSeeds.map(function(seed, index) {
         <div class="container mx-auto px-6 max-w-4xl">
             <h2 class="text-3xl font-bold text-neutral-dark mb-8">Prompt Library FAQ</h2>
             <div class="space-y-4">
-                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Is this Lovart prompt library official?</summary><p class="mt-3 text-neutral">No. lovart.info is an independent guide site. These prompts are copy-ready examples, not official templates from Lovart.</p></details>
-                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Can I use these prompts commercially?</summary><p class="mt-3 text-neutral">The prompt text is free to adapt, but commercial rights for generated outputs depend on Lovart's current terms and your account plan. Verify on the official site before client use.</p></details>
-                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Does this include the Lovart system prompt?</summary><p class="mt-3 text-neutral">No. Requests for hidden system prompts are unsafe and not useful for normal design work. Use structured creative briefs instead.</p></details>
-                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">How should I edit a prompt before use?</summary><p class="mt-3 text-neutral">Replace brand, audience, palette, format, and avoid fields. Remove any claim you cannot verify, especially awards, prices, reviews, or official endorsements.</p></details>
-                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Should I use the generator or the library?</summary><p class="mt-3 text-neutral">Use the library when you want a proven starting point. Use the generator when you need a custom prompt assembled from brand inputs.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Is this Lovart prompt library official?</summary><p class="mt-3 text-neutral">No. lovart.info is an independent guide site. These briefs are starting structures built from public design practice, not Lovart internal templates.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">What should I replace before pasting a prompt into Lovart?</summary><p class="mt-3 text-neutral">Every bracketed field: the asset type, the palette hex values, the audience noun, and the leave-out line. Swap the sample niche for yours last.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Why do prompts with small text or discounts fail in image generators?</summary><p class="mt-3 text-neutral">Image models draw letters as shapes. Below about 24px they guess, so prices, discount codes and long captions turn into broken glyphs.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Should I use the prompt library, the prompt guide, or the prompt generator?</summary><p class="mt-3 text-neutral">The guide teaches the formula, the generator assembles one prompt in a form, and this library gives 18 per-format briefs with the failure notes attached.</p></details>
+                <details class="bg-neutral-light rounded-lg p-5"><summary class="font-semibold cursor-pointer">Can I use outputs from these prompts for commercial client work?</summary><p class="mt-3 text-neutral">The prompt text is free to adapt. Output rights, export formats and credit costs depend on your lovart.ai plan and terms, so check those before client work.</p></details>
             </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-t border-neutral/10">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-neutral-dark mb-4">A Short Note on Limits</h2>
+            <p class="text-neutral leading-relaxed">Prompt text does not control the model version, the reference image or your account settings. Treat every brief here as a first draft structure. Run one image, look at what broke, then tighten the constraint that failed.</p>
         </div>
     </section>
 </main>
