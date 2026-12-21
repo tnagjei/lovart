@@ -296,6 +296,13 @@ const showHomeDeveloperCluster = lang === 'en' || lang === 'zh';
                             style="animation-delay: 0.4s;">
                             <%= t.hero.subtitle %>
                         </p>
+                        <% const independentNoticeParts = t.hero.independent_notice_parts || []; %>
+                        <% if (independentNoticeParts.length === 3) { %>
+                        <p id="independent-site-notice"
+                            class="inline-block max-w-2xl mx-auto mb-8 px-5 py-3 rounded-lg bg-white/15 border border-white/30 text-sm md:text-base font-medium text-white">
+                            <%= independentNoticeParts[0] %><a href="https://www.lovart.ai/" target="_blank" rel="noopener" class="underline font-semibold"><%= independentNoticeParts[1] %></a><%= independentNoticeParts[2] %>
+                        </p>
+                        <% } %>
                         <div class="animate-fade-in-up" style="animation-delay: 0.6s;">
                             <a href="<%= link('/lovart-prompt-guide') %>"
                                 class="bg-white text-primary font-semibold px-8 py-3 rounded-md hover:bg-opacity-90 transition-all transform hover:scale-105 mr-2 mb-2 md:mr-4 inline-block">
@@ -536,88 +543,6 @@ const showHomeDeveloperCluster = lang === 'en' || lang === 'zh';
                     </div>
                 </section>
 
-                <!-- Testimonials Section -->
-                <section id="testimonials" class="py-16 md:py-24 bg-white section-animate">
-                    <div class="container mx-auto px-6">
-                        <h2 class="text-3xl md:text-4xl font-bold text-center text-neutral-dark mb-12">
-                            <%= t.testimonials.title %>
-                        </h2>
-                        <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
-                            <!-- Testimonial 1 -->
-                            <div class="bg-neutral-light p-8 rounded-lg shadow-lg animate-fade-in-up"
-                                style="animation-delay: 0.1s;">
-                                <p class="text-neutral-dark italic mb-4">
-                                    <%= t.testimonials.items[0].quote %>
-                                </p>
-                                <div class="flex items-center">
-                                    <picture>
-                                        <source type="image/webp" srcset="/images/02.webp">
-                                        <img src="/images/02.png"
-                                            alt="<%= imageAlt('/images/02.png', { contextKey: 'index.testimonials.alex_avatar' }) %>"
-                                            class="w-12 h-12 rounded-full mr-4 object-cover">
-                                        <!-- Replace with real avatar -->
-                                    </picture>
-                                    <div>
-                                        <p class="font-semibold text-neutral-dark">
-                                            <%= t.testimonials.items[0].author %>
-                                        </p>
-                                        <p class="text-sm text-primary">
-                                            <%= t.testimonials.items[0].role %>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Testimonial 2 -->
-                            <div class="bg-neutral-light p-8 rounded-lg shadow-lg animate-fade-in-up"
-                                style="animation-delay: 0.3s;">
-                                <p class="text-neutral-dark italic mb-4">
-                                    <%= t.testimonials.items[1].quote %>
-                                </p>
-                                <div class="flex items-center">
-                                    <picture>
-                                        <source type="image/webp" srcset="/images/small_03.webp">
-                                        <img src="/images/small_03.jpg"
-                                            alt="<%= imageAlt('/images/small_03.jpg', { contextKey: 'index.testimonials.sarah_avatar' }) %>"
-                                            class="w-12 h-12 rounded-full mr-4 object-cover">
-                                        <!-- Replace with real avatar -->
-                                    </picture>
-                                    <div>
-                                        <p class="font-semibold text-neutral-dark">
-                                            <%= t.testimonials.items[1].author %>
-                                        </p>
-                                        <p class="text-sm text-secondary">
-                                            <%= t.testimonials.items[1].role %>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Testimonial 3 -->
-                            <div class="bg-neutral-light p-8 rounded-lg shadow-lg animate-fade-in-up"
-                                style="animation-delay: 0.5s;">
-                                <p class="text-neutral-dark italic mb-4">
-                                    <%= t.testimonials.items[2].quote %>
-                                </p>
-                                <div class="flex items-center">
-                                    <picture>
-                                        <source type="image/webp" srcset="/images/small_04.webp">
-                                        <img src="/images/small_04.jpg"
-                                            alt="<%= imageAlt('/images/small_04.jpg', { contextKey: 'index.testimonials.james_avatar' }) %>"
-                                            class="w-12 h-12 rounded-full mr-4 object-cover"> <!-- 替换为真实头像 -->
-                                    </picture>
-                                    <div>
-                                        <p class="font-semibold text-neutral-dark">
-                                            <%= t.testimonials.items[2].author %>
-                                        </p>
-                                        <p class="text-sm text-primary-light">
-                                            <%= t.testimonials.items[2].role %>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- Gallery Section -->
                 <section id="gallery" class="py-16 md:py-24 bg-white section-animate">
                     <div class="container mx-auto px-6">
@@ -851,176 +776,16 @@ const showHomeDeveloperCluster = lang === 'en' || lang === 'zh';
                         <p class="text-center text-neutral max-w-2xl mx-auto mb-12">
                             <%= t.pricing.subtitle %>
                         </p>
-                        <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                            <!-- Pricing Plan 1: Starter -->
-                            <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col animate-fade-in-up"
-                                style="animation-delay: 0.1s;">
-                                <h3 class="text-2xl font-semibold text-neutral-dark mb-2">
-                                    <%= t.pricing.plans.starter.name %>
-                                </h3>
-                                <p class="text-neutral mb-4">
-                                    <%= t.pricing.plans.starter.desc %>
-                                </p>
-                                <p class="text-4xl font-bold text-primary mb-6">
-                                    <%= t.pricing.plans.starter.price %><span class="text-lg font-normal text-neutral">
-                                            <%= t.pricing.plans.starter.period %>
-                                        </span>
-                                </p>
-                                <ul class="space-y-2 text-neutral mb-8 flex-grow">
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.starter.features[0] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.starter.features[1] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.starter.features[2] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.starter.features[3] %>
-                                    </li>
-                                </ul>
-                                <a href="#"
-                                    class="mt-auto w-full text-center bg-primary-light text-white font-semibold py-3 px-6 rounded-md hover:bg-primary transition-colors">
-                                    <%= t.pricing.plans.starter.cta %>
-                                </a>
-                            </div>
-                            <!-- Pricing Plan 2: Pro (Most Popular) -->
-                            <div class="bg-white p-8 rounded-lg shadow-2xl flex flex-col border-4 border-secondary relative animate-fade-in-up"
-                                style="animation-delay: 0.3s;">
-                                <span
-                                    class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-secondary text-white text-xs font-semibold px-3 py-1 rounded-full">
-                                    <%= t.pricing.plans.pro.tag %>
+                        <div class="max-w-xl mx-auto">
+                            <a href="https://www.lovart.ai/pricing" target="_blank" rel="noopener"
+                                class="block bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow border border-neutral/10 text-center">
+                                <span class="block text-2xl font-semibold text-primary mb-3">
+                                    <%= t.pricing.official_card_title %> <span aria-hidden="true">&#8599;</span>
                                 </span>
-                                <h3 class="text-2xl font-semibold text-neutral-dark mb-2">
-                                    <%= t.pricing.plans.pro.name %>
-                                </h3>
-                                <p class="text-neutral mb-4">
-                                    <%= t.pricing.plans.pro.desc %>
-                                </p>
-                                <p class="text-4xl font-bold text-secondary mb-6">
-                                    <%= t.pricing.plans.pro.price %><span class="text-lg font-normal text-neutral">
-                                            <%= t.pricing.plans.pro.period %>
-                                        </span>
-                                </p>
-                                <ul class="space-y-2 text-neutral mb-8 flex-grow">
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.pro.features[0] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.pro.features[1] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.pro.features[2] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.pro.features[3] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.pro.features[4] %>
-                                    </li>
-                                </ul>
-                                <a href="#"
-                                    class="mt-auto w-full text-center bg-secondary text-white font-semibold py-3 px-6 rounded-md hover:bg-secondary-dark transition-colors">
-                                    <%= t.pricing.plans.pro.cta %>
-                                </a>
-                            </div>
-                            <!-- Pricing Plan 3: Team -->
-                            <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col animate-fade-in-up"
-                                style="animation-delay: 0.5s;">
-                                <h3 class="text-2xl font-semibold text-neutral-dark mb-2">
-                                    <%= t.pricing.plans.team.name %>
-                                </h3>
-                                <p class="text-neutral mb-4">
-                                    <%= t.pricing.plans.team.desc %>
-                                </p>
-                                <p class="text-4xl font-bold text-primary mb-6">
-                                    <%= t.pricing.plans.team.price %>
-                                </p>
-                                <ul class="space-y-2 text-neutral mb-8 flex-grow">
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.team.features[0] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.team.features[1] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.team.features[2] %>
-                                    </li>
-                                    <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2"
-                                            fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"></path>
-                                        </svg>
-                                        <%= t.pricing.plans.team.features[3] %>
-                                    </li>
-                                </ul>
-                                <a href="mailto:sales@lovart.info"
-                                    class="mt-auto w-full text-center bg-primary-light text-white font-semibold py-3 px-6 rounded-md hover:bg-primary transition-colors">
-                                    <%= t.pricing.plans.team.cta %>
-                                </a>
-                            </div>
+                                <span class="block text-neutral">
+                                    <%= t.pricing.official_card_desc %>
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </section>
@@ -1279,9 +1044,9 @@ const showHomeDeveloperCluster = lang === 'en' || lang === 'zh';
                                     <%= t.cta_section.subtitle %>
                                 </p>
                                 <div>
-                                    <a href="#pricing"
+                                    <a href="https://www.lovart.ai/" target="_blank" rel="noopener"
                                         class="bg-white text-secondary font-semibold px-8 py-4 rounded-md hover:bg-opacity-90 transition-all transform hover:scale-105 text-lg mr-2 mb-2 md:mr-4 inline-block">
-                                        <%= t.cta_section.cta_trial %>
+                                        <%= t.cta_section.cta_official %>
                                     </a>
                                     <a href="#features"
                                         class="bg-transparent border-2 border-white text-white font-semibold px-8 py-4 rounded-md hover:bg-white hover:text-secondary transition-all transform hover:scale-105 text-lg inline-block">

@@ -134,7 +134,12 @@
         "title": "Lovart Info : guides indépendants pour les utilisateurs Lovart",
         "subtitle": "Ce guide indépendant oriente les recherches Lovart vers les tutoriels, prompts, notes API, prix, accès et comparaisons. Utilisez le site officiel Lovart pour accéder au produit.",
         "cta_explore": "Parcourir les guides",
-        "cta_pricing": "Voir le guide des prix"
+        "cta_pricing": "Voir le guide des prix",
+        "independent_notice_parts": [
+            "Lovart Info est un site d'information indépendant, pas le site officiel de Lovart. Site officiel : ",
+            "lovart.ai",
+            "."
+        ]
     },
     "features": {
         "title": "Les capacités clés de Lovart pour les équipes créatives",
@@ -182,26 +187,6 @@
             }
         ]
     },
-    "testimonials": {
-        "title": "Retours d’équipes créatives utilisant Lovart",
-        "items": [
-            {
-                "quote": "\"Lovart has completely transformed my workflow. The AI suggestions are incredibly insightful, and the collaboration tools make working with clients a breeze. I'm producing higher quality work faster than ever thanks to Lovart!\"",
-                "author": "Alex V., Freelance Graphic Designer",
-                "role": "Lovart Pro User"
-            },
-            {
-                "quote": "\"As a UI/UX designer, Lovart's intuitive interface and vast asset library are game-changers. I can prototype and iterate so much faster. Lovart is now an indispensable part of my toolkit. Highly recommend Lovart for any designer!\"",
-                "author": "Sarah M., UI/UX Lead",
-                "role": "Lovart Team User"
-            },
-            {
-                "quote": "\"I was looking for a design tool that was both powerful and easy to learn. Lovart exceeded my expectations. The AI features help spark creativity, and I love how responsive the designs are. Lovart is fantastic!\"",
-                "author": "James P., Marketing Specialist",
-                "role": "Lovart Enthusiast"
-            }
-        ]
-    },
     "gallery": {
         "title": "Lovart in Action: Creative Showcase",
         "images": [
@@ -218,50 +203,10 @@
         "video_fallback": "Your browser does not support the video tag."
     },
     "pricing": {
-        "title": "Choisissez une offre adaptée à votre rythme",
-        "subtitle": "Commencez avec un plan léger puis montez en puissance selon votre volume de production et vos besoins collaboratifs.",
-        "plans": {
-            "starter": {
-                "name": "Starter",
-                "desc": "Pour les besoins individuels et les premiers tests.",
-                "price": "$19",
-                "period": "/month",
-                "features": [
-                    "Fonctions IA essentielles",
-                    "Accès limité à la bibliothèque",
-                    "Exports standards",
-                    "Support communauté"
-                ],
-                "cta": "Choisir Starter"
-            },
-            "pro": {
-                "tag": "Le plus choisi",
-                "name": "Pro",
-                "desc": "Pour les freelances et créateurs réguliers.",
-                "price": "$49",
-                "period": "/month",
-                "features": [
-                    "Suite IA complète",
-                    "Bibliothèque complète",
-                    "Collaboration en temps réel",
-                    "Support prioritaire",
-                    "Tous les formats d’export"
-                ],
-                "cta": "Choisir Pro"
-            },
-            "team": {
-                "name": "Team",
-                "desc": "Pour agences et équipes structurées.",
-                "price": "Nous contacter",
-                "features": [
-                    "Toutes les fonctions Pro",
-                    "Gestion multi-utilisateurs",
-                    "Accompagnement dédié",
-                    "Intégrations et API personnalisées"
-                ],
-                "cta": "Contacter les ventes"
-            }
-        }
+        "title": "Consultez les tarifs Lovart sur le site officiel",
+        "subtitle": "Les prix des offres, leur contenu et les conditions de facturation sont fixés par Lovart et peuvent évoluer. Lovart Info n'affiche pas ici de montants ; vérifiez la page tarifs officielle pour les chiffres actuels.",
+        "official_card_title": "Voir les tarifs officiels",
+        "official_card_desc": "Ouvre la page officielle des tarifs Lovart sur lovart.ai dans un nouvel onglet."
     },
     "faq": {
         "title": "Questions fréquentes sur Lovart",
@@ -409,9 +354,9 @@
         }
     },
     "cta_section": {
-        "title": "Prêt à accélérer votre production créative ?",
-        "subtitle": "Centralisez idéation, design, retours et diffusion dans un même espace de travail.",
-        "cta_trial": "Démarrer gratuitement",
+        "title": "Vous cherchez le site officiel de Lovart ?",
+        "subtitle": "Lovart Info est un guide indépendant, sans lien d'affiliation avec Lovart. Pour le produit, les offres, les comptes et la facturation, utilisez le site officiel.",
+        "cta_official": "Voir le site officiel Lovart",
         "cta_explore": "Explorer les fonctionnalités",
         "cta_developers": "Guide développeur"
     },

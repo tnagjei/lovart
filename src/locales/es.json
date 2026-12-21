@@ -1927,28 +1927,28 @@
         "hero": {
             "badge": "Guía conceptual",
             "title": "¿Qué es Lovart AI Agent?",
-            "subtitle": "El término agent suele indicar automatización por flujo, no solo una imagen aislada.",
+            "subtitle": "El término «agent» suele indicar automatización por flujo de trabajo, no solo una imagen aislada.",
             "cta_primary": "Ver tutorial",
             "cta_secondary": "Ver funcionalidades",
-            "content": "Un AI agent no es solo generación instantánea. También orquesta pasos, conserva restricciones y mejora resultados iteración tras iteración."
+            "content": "Un agente de IA no es solo un generador instantáneo. También orquesta pasos, mantiene las restricciones del encargo y mejora el resultado iteración tras iteración."
         },
         "comparison": {
-            "heading": "Agent vs generador básico",
+            "heading": "Agente frente a generador básico",
             "rows": [
                 {
                     "aspect": "Modelo de trabajo",
-                    "agent": "Flujo de múltiples pasos",
+                    "agent": "Flujo de trabajo de varios pasos",
                     "generator": "Una instrucción, una salida"
                 },
                 {
                     "aspect": "Consistencia",
-                    "agent": "Mantiene estilo y reglas",
-                    "generator": "Resultados aislados"
+                    "agent": "Mantiene el estilo y las reglas entre iteraciones",
+                    "generator": "Cada resultado es aislado"
                 },
                 {
                     "aspect": "Caso ideal",
-                    "agent": "Producción de campaña y marca",
-                    "generator": "Borradores rápidos"
+                    "agent": "Campañas y flujos de marca",
+                    "generator": "Borradores visuales rápidos"
                 }
             ]
         },
@@ -1957,32 +1957,36 @@
             "items": [
                 {
                     "title": "Iteración de marca",
-                    "desc": "Generar activos coherentes para múltiples canales."
+                    "desc": "Generar piezas coherentes para varios canales de una misma marca, por ejemplo una cafetería en Madrid."
                 },
                 {
-                    "title": "De prompt a campaña",
-                    "desc": "Expandir una dirección en varios entregables."
+                    "title": "De la instrucción a la campaña",
+                    "desc": "Convertir una dirección creativa en varios entregables relacionados, como publicaciones para redes y carteles para una tienda de Ciudad de México."
                 },
                 {
-                    "title": "Alineación con design system",
-                    "desc": "Reutilizar restricciones visuales de forma estable."
+                    "title": "Alineación con el sistema de diseño",
+                    "desc": "Reutilizar restricciones visuales de forma estable en cada iteración, útil para estudios de diseño en Buenos Aires o Barcelona."
                 }
             ]
         },
         "faq": {
-            "heading": "FAQ",
+            "heading": "Preguntas frecuentes",
             "items": [
                 {
                     "q": "¿Lovart AI Agent es un producto aparte?",
-                    "a": "No. Es una capacidad de flujo dentro del ecosistema Lovart."
+                    "a": "No. Es una capacidad de flujo de trabajo dentro del ecosistema Lovart."
                 },
                 {
                     "q": "¿Siempre es mejor que un generador normal?",
-                    "a": "Para una imagen suelta, ambos pueden servir. Para producción estructurada, agent suele ser más fiable."
+                    "a": "Para una imagen suelta, ambos pueden servir. Para producción estructurada y repetitiva, el flujo tipo agente suele ser más fiable."
                 },
                 {
                     "q": "¿Por dónde empiezo?",
-                    "a": "Comienza por tutorial y funcionalidades, luego profundiza en prompt guide."
+                    "a": "Empieza por el tutorial y la página de funcionalidades; después amplía con la guía de prompts y las lecturas relacionadas."
+                },
+                {
+                    "q": "¿Cómo se ve un ejemplo de principio a fin?",
+                    "a": "Ejemplo ilustrativo: una librería independiente de Buenos Aires prepara una campaña para su club de lectura. El encargo define el público, los formatos (publicación para Instagram, cartel A3 y portada para el boletín) y los límites de marca; la ruta elige un modelo de imagen; la generación produce las primeras propuestas; la edición ajusta textos, composición y estilo; y la exportación prepara los archivos que permita el plan. Es un ejemplo de proceso, no una garantía de resultados."
                 }
             ]
         },
@@ -1991,25 +1995,108 @@
             "items": [
                 {
                     "path": "/what-is-lovart",
-                    "title": "What is Lovart"
+                    "title": "¿Qué es Lovart?"
                 },
                 {
                     "path": "/lovart-tutorial",
-                    "title": "Tutorial Lovart"
+                    "title": "Tutorial de Lovart"
                 },
                 {
                     "path": "/lovart-prompt-guide",
-                    "title": "Lovart Prompt Guide"
+                    "title": "Guía de prompts de Lovart"
                 },
                 {
                     "path": "/lovart-design-features",
-                    "title": "Funciones Lovart"
+                    "title": "Funciones de Lovart"
                 }
             ]
         },
         "disclaimer": {
             "title": "Aviso de tercero",
             "text": "Esta página explicativa es mantenida por lovart.info y no es documentación oficial de lovart.ai."
+        },
+        "ui": {
+            "comparison_dimension": "Dimensión",
+            "comparison_agent": "Agente de IA",
+            "comparison_generator": "Generador básico",
+            "hub_label": "Enlaces rápidos:",
+            "hub_home": "Inicio",
+            "hub_about": "Acerca de",
+            "hub_blog": "Blog",
+            "hub_pricing": "Precios",
+            "agent_heading": "Qué hace un agente de diseño de IA",
+            "agent_paragraph": "Un agente de diseño de IA convierte un encargo en un flujo de trabajo creativo de varios pasos. En el caso de Lovart, la documentación oficial describe un agente de diseño que puede ayudar con fotos de producto, publicaciones para redes sociales, kits de campaña de marketing, vídeos de marca, selección de modelo, generación de recursos y edición asistida por IA. Esta página no afirma que Lovart sea el único agente de diseño de IA. Si el entregable es vídeo, conviene comparar modelos de vídeo por calidad y coste antes de generar.",
+            "step_1_title": "Encargo",
+            "step_1_desc": "Empieza por el objetivo, el público, el tipo de recurso y los límites.",
+            "step_2_title": "Ruta",
+            "step_2_desc": "Elige un modelo o un camino creativo adecuado.",
+            "step_3_title": "Generación",
+            "step_3_desc": "Crea imágenes, composiciones o recursos de campaña.",
+            "step_4_title": "Edición",
+            "step_4_desc": "Ajusta el texto, la composición y la dirección de estilo.",
+            "step_5_title": "Exportación",
+            "step_5_desc": "Prepara archivos listos para usar cuando el plan y las funciones lo permitan.",
+            "agent_example_title": "Ejemplo localizado: la campaña de una panadería en Ciudad de México",
+            "agent_example_p1": "Una panadería de barrio en Ciudad de México quiere llenar su taller de pan de muerto a finales de octubre. El encargo define el objetivo (reservas anticipadas), el público (familias y oficinas de la zona), los formatos (una publicación cuadrada para Instagram, una historia vertical y un cartel A4 para la vitrina) y los límites (paleta otoñal, tono cálido y el logotipo de la panadería). La ruta elige un modelo de imagen; la generación produce las primeras propuestas; la edición corrige el texto del cartel y unifica la tipografía; y la exportación prepara los archivos en los tamaños acordados, siempre que el plan contratado permita esas funciones.",
+            "agent_example_p2": "Este ejemplo es ilustrativo y sirve para entender cómo se encadenan los pasos; no es una captura de resultados reales de Lovart ni una promesa de que el plan gratuito incluya todas esas salidas.",
+            "free_heading": "Búsquedas de agente de diseño de IA gratis y en GitHub",
+            "free_intro": "Buscar «agente de diseño de IA gratis» o «agente de diseño de IA GitHub» son búsquedas de categoría, no una prueba de que Lovart tenga un plan gratuito ni un repositorio oficial. Úsalas como señales para orientar tu búsqueda y después verifica en las páginas oficiales del producto, de precios y para desarrolladores.",
+            "free_card_1_title": "Acceso gratuito",
+            "free_card_1_desc": "Comprueba créditos, marca de agua, inicio de sesión y derechos comerciales antes de depender del uso gratuito.",
+            "free_card_2_title": "Intención en GitHub",
+            "free_card_2_desc": "Los repositorios de la comunidad quedan como «reportados» hasta que una fuente oficial los enlace.",
+            "free_card_3_title": "Acceso para desarrolladores",
+            "free_card_3_desc": "Usa las notas de documentación de la API para distinguir afirmaciones verificadas, pendientes y no seguras.",
+            "skill_heading": "Habilidades, agentes y límites de la API de Lovart",
+            "skill_paragraph": "Una habilidad (skill) puede describir un flujo de trabajo reutilizable, mientras que un agente describe un patrón de tareas de varios pasos. Ninguno de los dos términos demuestra que exista una API pública de Lovart, un SDK ni una clave de autoservicio.",
+            "skill_code_link_before": " Para el enfoque para desarrolladores, consulta ",
+            "skill_code_link_label": "la guía de código de Lovart",
+            "skill_code_link_after": ".",
+            "skill_col_1": "Afirmación",
+            "skill_col_2": "Etiqueta de evidencia",
+            "skill_col_3": "Siguiente paso seguro",
+            "skill_row_1_claim": "La API de Lovart Skill está documentada públicamente",
+            "skill_row_1_label": "pendiente",
+            "skill_row_1_before": "Consulta la ",
+            "skill_row_1_link": "guía de documentación de la API",
+            "skill_row_1_after": "; no supongas que exista un endpoint.",
+            "skill_row_2_claim": "Los ejemplos de Skill o GitHub son oficiales",
+            "skill_row_2_label": "reportado",
+            "skill_row_2_after": "Trata los ejemplos de la comunidad como pistas de investigación hasta que Lovart los enlace desde una fuente oficial.",
+            "skill_row_3_claim": "Endpoints privados o códigos de acceso generados",
+            "skill_row_3_label": "no seguro",
+            "skill_row_3_after": "No publiques URL adivinadas, cabeceras, rutas privadas ni códigos generados.",
+            "vs_heading": "Agente de diseño de IA frente a generador de imágenes",
+            "vs_col_1": "Pregunta",
+            "vs_col_2": "Agente de diseño de IA",
+            "vs_col_3": "Generador de imágenes",
+            "vs_row_1_q": "Resultado principal",
+            "vs_row_1_agent": "Recursos creativos conectados y decisiones de flujo de trabajo.",
+            "vs_row_1_gen": "Una o varias imágenes a partir de una instrucción.",
+            "vs_row_2_q": "Mejor tarea",
+            "vs_row_2_agent": "Kits de marca, recursos de campaña, visuales de producto y conceptos publicitarios.",
+            "vs_row_2_gen": "Borradores rápidos de imágenes y exploración de estilos.",
+            "vs_row_3_q": "Iteración",
+            "vs_row_3_agent": "Ajusta la dirección entre resultados relacionados.",
+            "vs_row_3_gen": "Normalmente vuelve a enviar instrucciones para imágenes aisladas.",
+            "vs_row_4_q": "Estado gratuito",
+            "vs_row_4_agent": "Comprueba el acceso oficial y los límites del plan.",
+            "vs_row_4_gen": "Revisa créditos, marca de agua y reglas de licencia.",
+            "vs_row_5_q": "Riesgo",
+            "vs_row_5_agent": "Puede sobrevalorarse como sustituto de diseñadores.",
+            "vs_row_5_gen": "Puede confundirse con un flujo de producción completo.",
+            "vs_background_before": "Para pasos según el fondo de la imagen, consulta ",
+            "vs_background_link": "cómo eliminar el fondo con Lovart",
+            "vs_background_after": ".",
+            "video_heading": "Vídeos de demostración",
+            "video_1_title": "Vídeo de demostración de un agente de diseño de IA",
+            "video_1_before": "Enlace alternativo: ",
+            "video_1_link": "ver en YouTube",
+            "video_1_after": ". El vídeo es una referencia visual, no una prueba de sus funciones.",
+            "video_2_title": "Vídeo de análisis de Lovart",
+            "video_2_before": "Enlace alternativo: ",
+            "video_2_link": "ver en YouTube",
+            "video_2_after": ". Las opiniones se tratan como declaraciones reportadas, no verificadas."
         }
     },
     "resources_section": {

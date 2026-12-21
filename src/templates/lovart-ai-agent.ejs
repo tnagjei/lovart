@@ -2,6 +2,48 @@
 <%
 const page = t.lovart_ai_agent_page;
 const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo.title, href: canonicalUrl }];
+// English default UI strings keep every non-es locale byte-identical to the pre-change build.
+// The Spanish page supplies its own fully translated copy in locales/es.json -> lovart_ai_agent_page.ui.
+const uiEn = {
+    comparison_dimension: 'Dimension', comparison_agent: 'AI Agent', comparison_generator: 'Basic Generator',
+    hub_label: 'Hub links:', hub_home: 'Home', hub_about: 'About', hub_blog: 'Blog', hub_pricing: 'Pricing',
+    agent_heading: 'What an AI Design Agent Does',
+    agent_paragraph: 'An AI design agent turns a brief into a multi-step creative workflow. For Lovart, official documentation describes a design agent that can help with product shots, social posts, marketing campaign kits, brand videos, model selection, asset generation, and AI-assisted editing. This page does not claim Lovart is the only AI design agent.',
+    step_1_title: 'Brief', step_1_desc: 'Start with goal, audience, asset type, and constraints.',
+    step_2_title: 'Route', step_2_desc: 'Choose a suitable model or creative path.',
+    step_3_title: 'Generate', step_3_desc: 'Create images, layouts, or campaign assets.',
+    step_4_title: 'Edit', step_4_desc: 'Refine text, composition, and style direction.',
+    step_5_title: 'Export', step_5_desc: 'Prepare usable creative files when plan and feature access allow.',
+    agent_example_title: '', agent_example_p1: '', agent_example_p2: '',
+    free_heading: 'AI Design Agent Free and GitHub Checks',
+    free_intro: 'AI design agent free and AI design agent GitHub are category-level searches, not proof that a Lovart free tier or official repository exists. Use them as routing signals, then verify on official product, pricing, and developer pages.',
+    free_card_1_title: 'Free access', free_card_1_desc: 'Check credits, watermark, login, and commercial rights before relying on free use.',
+    free_card_2_title: 'GitHub intent', free_card_2_desc: 'Community repositories stay reported until an official source links them.',
+    free_card_3_title: 'Developer access', free_card_3_desc: 'Use API documentation notes for verified, pending, and unsafe developer claims.',
+    skill_heading: 'Lovart Skill, Agent, and API Boundary',
+    skill_paragraph: 'A skill can describe a reusable workflow, while an agent describes a multi-step task pattern. Neither term proves a public Lovart API, SDK, or self-serve key.',
+    skill_code_link_before: '', skill_code_link_label: '', skill_code_link_after: '',
+    skill_col_1: 'Claim', skill_col_2: 'Evidence label', skill_col_3: 'Safe next step',
+    skill_row_1_claim: 'Lovart Skill API is publicly documented', skill_row_1_label: 'pending',
+    skill_row_1_before: 'Check the ', skill_row_1_link: 'API documentation guide', skill_row_1_after: '; do not assume an endpoint exists.',
+    skill_row_2_claim: 'Skill or GitHub examples are official', skill_row_2_label: 'reported',
+    skill_row_2_after: 'Treat community examples as research leads until Lovart links them from an official source.',
+    skill_row_3_claim: 'Private endpoints or generated access codes', skill_row_3_label: 'unsafe',
+    skill_row_3_after: 'Do not publish guessed URLs, headers, private routes, or generated codes.',
+    vs_heading: 'AI Design Agent vs Image Generator',
+    vs_col_1: 'Question', vs_col_2: 'AI design agent', vs_col_3: 'Image generator',
+    vs_row_1_q: 'Main output', vs_row_1_agent: 'Connected creative assets and workflow decisions.', vs_row_1_gen: 'One or more images from a prompt.',
+    vs_row_2_q: 'Best task', vs_row_2_agent: 'Brand kits, campaign assets, product visuals, ad concepts.', vs_row_2_gen: 'Quick image drafts and style exploration.',
+    vs_row_3_q: 'Iteration', vs_row_3_agent: 'Adjusts direction across related outputs.', vs_row_3_gen: 'Usually re-prompts isolated images.',
+    vs_row_4_q: 'Free status', vs_row_4_agent: 'Check official access and plan limits.', vs_row_4_gen: 'Check credit, watermark, and license rules.',
+    vs_row_5_q: 'Risk', vs_row_5_agent: 'Can be over-described as replacing designers.', vs_row_5_gen: 'Can be mistaken for full production workflow.',
+    vs_background_before: '', vs_background_link: '', vs_background_after: '',
+    video_heading: 'Video Walkthroughs',
+    video_1_title: 'AI design agent walkthrough video', video_1_before: 'Fallback link: ', video_1_link: 'watch on YouTube', video_1_after: '. Video is a visual reference, not feature proof.',
+    video_2_title: 'Lovart AI review walkthrough video', video_2_before: 'Fallback link: ', video_2_link: 'watch on YouTube', video_2_after: '. Treat opinions as reported, not verified.'
+};
+const ui = (lang === 'es' && page.ui) ? page.ui : uiEn;
+const hasEsExample = lang === 'es' && !!(page.ui && page.ui.agent_example_title);
 %>
 <html lang="<%= lang %>" class="scroll-smooth">
 
@@ -60,9 +102,9 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
                     <table class="min-w-full divide-y divide-neutral/10 text-left bg-white">
                         <thead class="bg-neutral-light">
                             <tr>
-                                <th class="px-6 py-4 font-semibold text-neutral-dark">Dimension</th>
-                                <th class="px-6 py-4 font-semibold text-primary">AI Agent</th>
-                                <th class="px-6 py-4 font-semibold text-neutral/80">Basic Generator</th>
+                                <th class="px-6 py-4 font-semibold text-neutral-dark"><%= ui.comparison_dimension %></th>
+                                <th class="px-6 py-4 font-semibold text-primary"><%= ui.comparison_agent %></th>
+                                <th class="px-6 py-4 font-semibold text-neutral/80"><%= ui.comparison_generator %></th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-neutral/10">
@@ -77,12 +119,12 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
                     </table>
                 </div>
                 <p class="text-sm text-neutral/80 mt-6">
-                    Hub links:
-                    <a href="<%= link('/') %>" class="text-primary hover:text-primary-dark font-medium">Home</a> ·
-                    <a href="<%= link('/about') %>" class="text-primary hover:text-primary-dark font-medium">About</a> ·
-                    <a href="<%= link('/blog') %>" class="text-primary hover:text-primary-dark font-medium">Blog</a> ·
+                    <%= ui.hub_label %>
+                    <a href="<%= link('/') %>" class="text-primary hover:text-primary-dark font-medium"><%= ui.hub_home %></a> ·
+                    <a href="<%= link('/about') %>" class="text-primary hover:text-primary-dark font-medium"><%= ui.hub_about %></a> ·
+                    <a href="<%= link('/blog') %>" class="text-primary hover:text-primary-dark font-medium"><%= ui.hub_blog %></a> ·
                     <a href="<%= link('/lovart-pricing') %>"
-                        class="text-primary hover:text-primary-dark font-medium">Pricing</a>
+                        class="text-primary hover:text-primary-dark font-medium"><%= ui.hub_pricing %></a>
                 </p>
             </div>
         </section>
@@ -111,43 +153,49 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
 
         <section class="py-16 bg-white border-y border-neutral/10">
             <div class="container mx-auto px-6 max-w-5xl">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-6">What an AI Design Agent Does</h2>
+                <h2 class="text-3xl font-bold text-neutral-dark mb-6"><%= ui.agent_heading %></h2>
                 <p class="text-neutral leading-relaxed mb-8">
-                    An AI design agent turns a brief into a multi-step creative workflow. For Lovart, official documentation describes a design agent that can help with product shots, social posts, marketing campaign kits, brand videos, model selection, asset generation, and AI-assisted editing. This page does not claim Lovart is the only AI design agent.<% if (lang === 'en') { %> When the deliverable is video, comparing <a href="<%= link('/best-ai-video-models') %>" class="text-primary font-semibold">video models by quality score and cost</a> is a useful routing check before generating.<% } %>
+                    <%= ui.agent_paragraph %><% if (lang === 'en') { %> When the deliverable is video, comparing <a href="<%= link('/best-ai-video-models') %>" class="text-primary font-semibold">video models by quality score and cost</a> is a useful routing check before generating.<% } %>
                 </p>
                 <div class="grid md:grid-cols-5 gap-4">
-                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2">Brief</h3><p class="text-sm text-neutral">Start with goal, audience, asset type, and constraints.</p></div>
-                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2">Route</h3><p class="text-sm text-neutral">Choose a suitable model or creative path.</p></div>
-                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2">Generate</h3><p class="text-sm text-neutral">Create images, layouts, or campaign assets.</p></div>
-                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2">Edit</h3><p class="text-sm text-neutral">Refine text, composition, and style direction.</p></div>
-                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2">Export</h3><p class="text-sm text-neutral">Prepare usable creative files when plan and feature access allow.</p></div>
+                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2"><%= ui.step_1_title %></h3><p class="text-sm text-neutral"><%= ui.step_1_desc %></p></div>
+                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2"><%= ui.step_2_title %></h3><p class="text-sm text-neutral"><%= ui.step_2_desc %></p></div>
+                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2"><%= ui.step_3_title %></h3><p class="text-sm text-neutral"><%= ui.step_3_desc %></p></div>
+                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2"><%= ui.step_4_title %></h3><p class="text-sm text-neutral"><%= ui.step_4_desc %></p></div>
+                    <div class="bg-neutral-light rounded-xl p-5"><h3 class="font-bold mb-2"><%= ui.step_5_title %></h3><p class="text-sm text-neutral"><%= ui.step_5_desc %></p></div>
+                </div><% if (hasEsExample) { %>
+                <div class="mt-8 bg-amber-50 border-l-4 border-amber-400 rounded-r-xl p-6">
+                    <h3 class="text-xl font-bold text-neutral-dark mb-3"><%= ui.agent_example_title %></h3>
+                    <p class="text-neutral leading-relaxed mb-4"><%= ui.agent_example_p1 %></p>
+                    <p class="text-sm text-neutral/80"><%= ui.agent_example_p2 %></p>
                 </div>
+                <% } %>
             </div>
         </section>
 
         <section id="github" class="py-16 bg-neutral-light">
             <div class="container mx-auto px-6 max-w-5xl">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-6">AI Design Agent Free and GitHub Checks</h2>
-                <p class="text-neutral leading-relaxed mb-6">AI design agent free and AI design agent GitHub are category-level searches, not proof that a Lovart free tier or official repository exists. Use them as routing signals, then verify on official product, pricing, and developer pages.</p>
+                <h2 class="text-3xl font-bold text-neutral-dark mb-6"><%= ui.free_heading %></h2>
+                <p class="text-neutral leading-relaxed mb-6"><%= ui.free_intro %></p>
                 <div class="grid md:grid-cols-3 gap-5">
-                    <a href="<%= link('/lovart-free') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2">Free access</h3><p class="text-sm text-neutral">Check credits, watermark, login, and commercial rights before relying on free use.</p></a>
-                    <a href="<%= link('/lovart-developer-options#github') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2">GitHub intent</h3><p class="text-sm text-neutral">Community repositories stay reported until an official source links them.</p></a>
-                    <a href="<%= link('/lovart-api-documentation') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2">Developer access</h3><p class="text-sm text-neutral">Use API documentation notes for verified, pending, and unsafe developer claims.</p></a>
+                    <a href="<%= link('/lovart-free') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_1_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_1_desc %></p></a>
+                    <a href="<%= link('/lovart-developer-options#github') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_2_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_2_desc %></p></a>
+                    <a href="<%= link('/lovart-api-documentation') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_3_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_3_desc %></p></a>
                 </div>
             </div>
         </section>
 
         <section id="skill-api" class="py-16 bg-white border-y border-neutral/10">
             <div class="container mx-auto px-6 max-w-5xl">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-4">Lovart Skill, Agent, and API Boundary</h2>
-                <p class="text-neutral leading-relaxed mb-6">A skill can describe a reusable workflow, while an agent describes a multi-step task pattern. Neither term proves a public Lovart API, SDK, or self-serve key.<% if (lang === 'en') { %> For the developer angle, see <a href="<%= link('/lovart-code') %>" class="text-primary font-semibold">lovart code</a>.<% } %></p>
+                <h2 class="text-3xl font-bold text-neutral-dark mb-4"><%= ui.skill_heading %></h2>
+                <p class="text-neutral leading-relaxed mb-6"><%= ui.skill_paragraph %><% if (lang === 'en') { %> For the developer angle, see <a href="<%= link('/lovart-code') %>" class="text-primary font-semibold">lovart code</a>.<% } else if (lang === 'es' && page.ui) { %><%= ui.skill_code_link_before %><a href="<%= link('/lovart-code') %>" class="text-primary font-semibold"><%= ui.skill_code_link_label %></a><%= ui.skill_code_link_after %><% } %></p>
                 <div class="overflow-x-auto rounded-xl border border-neutral/10">
                     <table class="min-w-full bg-white text-left text-sm">
-                        <thead class="bg-neutral-light"><tr><th class="px-6 py-4">Claim</th><th class="px-6 py-4">Evidence label</th><th class="px-6 py-4">Safe next step</th></tr></thead>
+                        <thead class="bg-neutral-light"><tr><th class="px-6 py-4"><%= ui.skill_col_1 %></th><th class="px-6 py-4"><%= ui.skill_col_2 %></th><th class="px-6 py-4"><%= ui.skill_col_3 %></th></tr></thead>
                         <tbody class="divide-y divide-neutral/10">
-                            <tr><td class="px-6 py-4 font-medium">Lovart Skill API is publicly documented</td><td class="px-6 py-4 text-amber-700 font-semibold">pending</td><td class="px-6 py-4">Check the <a href="<%= link('/lovart-api-documentation#skill-api') %>" class="text-primary font-semibold">API documentation guide</a>; do not assume an endpoint exists.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Skill or GitHub examples are official</td><td class="px-6 py-4 text-orange-700 font-semibold">reported</td><td class="px-6 py-4">Treat community examples as research leads until Lovart links them from an official source.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Private endpoints or generated access codes</td><td class="px-6 py-4 text-red-700 font-semibold">unsafe</td><td class="px-6 py-4">Do not publish guessed URLs, headers, private routes, or generated codes.</td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_1_claim %></td><td class="px-6 py-4 text-amber-700 font-semibold"><%= ui.skill_row_1_label %></td><td class="px-6 py-4"><%= ui.skill_row_1_before %><a href="<%= link('/lovart-api-documentation#skill-api') %>" class="text-primary font-semibold"><%= ui.skill_row_1_link %></a><%= ui.skill_row_1_after %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_2_claim %></td><td class="px-6 py-4 text-orange-700 font-semibold"><%= ui.skill_row_2_label %></td><td class="px-6 py-4"><%= ui.skill_row_2_after %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_3_claim %></td><td class="px-6 py-4 text-red-700 font-semibold"><%= ui.skill_row_3_label %></td><td class="px-6 py-4"><%= ui.skill_row_3_after %></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -156,42 +204,44 @@ const breadcrumbItems = [{ name: t.nav.home, href: link('/') }, { name: page.seo
 
         <section id="free-options" class="py-16">
             <div class="container mx-auto px-6 max-w-5xl">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-6">AI Design Agent vs Image Generator</h2>
+                <h2 class="text-3xl font-bold text-neutral-dark mb-6"><%= ui.vs_heading %></h2>
                 <div class="overflow-x-auto rounded-xl border border-neutral/10">
                     <table class="min-w-full bg-white text-left">
                         <thead class="bg-neutral-light">
-                            <tr><th class="px-6 py-4">Question</th><th class="px-6 py-4 text-primary">AI design agent</th><th class="px-6 py-4">Image generator</th></tr>
+                            <tr><th class="px-6 py-4"><%= ui.vs_col_1 %></th><th class="px-6 py-4 text-primary"><%= ui.vs_col_2 %></th><th class="px-6 py-4"><%= ui.vs_col_3 %></th></tr>
                         </thead>
                         <tbody class="divide-y divide-neutral/10">
-                            <tr><td class="px-6 py-4 font-medium">Main output</td><td class="px-6 py-4">Connected creative assets and workflow decisions.</td><td class="px-6 py-4">One or more images from a prompt.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Best task</td><td class="px-6 py-4">Brand kits, campaign assets, product visuals, ad concepts.</td><td class="px-6 py-4">Quick image drafts and style exploration.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Iteration</td><td class="px-6 py-4">Adjusts direction across related outputs.</td><td class="px-6 py-4">Usually re-prompts isolated images.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Free status</td><td class="px-6 py-4">Check official access and plan limits.</td><td class="px-6 py-4">Check credit, watermark, and license rules.</td></tr>
-                            <tr><td class="px-6 py-4 font-medium">Risk</td><td class="px-6 py-4">Can be over-described as replacing designers.</td><td class="px-6 py-4">Can be mistaken for full production workflow.</td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.vs_row_1_q %></td><td class="px-6 py-4"><%= ui.vs_row_1_agent %></td><td class="px-6 py-4"><%= ui.vs_row_1_gen %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.vs_row_2_q %></td><td class="px-6 py-4"><%= ui.vs_row_2_agent %></td><td class="px-6 py-4"><%= ui.vs_row_2_gen %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.vs_row_3_q %></td><td class="px-6 py-4"><%= ui.vs_row_3_agent %></td><td class="px-6 py-4"><%= ui.vs_row_3_gen %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.vs_row_4_q %></td><td class="px-6 py-4"><%= ui.vs_row_4_agent %></td><td class="px-6 py-4"><%= ui.vs_row_4_gen %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.vs_row_5_q %></td><td class="px-6 py-4"><%= ui.vs_row_5_agent %></td><td class="px-6 py-4"><%= ui.vs_row_5_gen %></td></tr>
                         </tbody>
                     </table>
                 </div>
                 <% if (lang === 'en') { %>
                 <p class="text-sm text-neutral/80 mt-6">For background-specific steps, see <a href="<%= link('/lovart-background-remover') %>" class="text-primary font-semibold">lovart background remover</a>.</p>
+                <% } else if (lang === 'es' && page.ui) { %>
+                <p class="text-sm text-neutral/80 mt-6"><%= ui.vs_background_before %><a href="<%= link('/lovart-background-remover') %>" class="text-primary font-semibold"><%= ui.vs_background_link %></a><%= ui.vs_background_after %></p>
                 <% } %>
             </div>
         </section>
 
         <section class="py-16 bg-white border-y border-neutral/10">
             <div class="container mx-auto px-6 max-w-5xl">
-                <h2 class="text-3xl font-bold text-neutral-dark mb-8 text-center">Video Walkthroughs</h2>
+                <h2 class="text-3xl font-bold text-neutral-dark mb-8 text-center"><%= ui.video_heading %></h2>
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <div class="aspect-video rounded-xl overflow-hidden border border-neutral/10 bg-neutral-light">
-                            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/714vC3pmGew" title="AI design agent walkthrough video" loading="lazy" allowfullscreen></iframe>
+                            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/714vC3pmGew" title="<%= ui.video_1_title %>" loading="lazy" allowfullscreen></iframe>
                         </div>
-                        <p class="text-sm text-neutral mt-3">Fallback link: <a href="https://www.youtube.com/watch?v=714vC3pmGew" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold">watch on YouTube</a>. Video is a visual reference, not feature proof.</p>
+                        <p class="text-sm text-neutral mt-3"><%= ui.video_1_before %><a href="https://www.youtube.com/watch?v=714vC3pmGew" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold"><%= ui.video_1_link %></a><%= ui.video_1_after %></p>
                     </div>
                     <div>
                         <div class="aspect-video rounded-xl overflow-hidden border border-neutral/10 bg-neutral-light">
-                            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/5xA1tuUP6Sk" title="Lovart AI review walkthrough video" loading="lazy" allowfullscreen></iframe>
+                            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/5xA1tuUP6Sk" title="<%= ui.video_2_title %>" loading="lazy" allowfullscreen></iframe>
                         </div>
-                        <p class="text-sm text-neutral mt-3">Fallback link: <a href="https://www.youtube.com/watch?v=5xA1tuUP6Sk" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold">watch on YouTube</a>. Treat opinions as reported, not verified.</p>
+                        <p class="text-sm text-neutral mt-3"><%= ui.video_2_before %><a href="https://www.youtube.com/watch?v=5xA1tuUP6Sk" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold"><%= ui.video_2_link %></a><%= ui.video_2_after %></p>
                     </div>
                 </div>
             </div>

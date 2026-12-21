@@ -134,7 +134,12 @@
         "title": "Lovart Info: Independent Guides for Lovart Users",
         "subtitle": "Use this independent guide to route Lovart searches to tutorials, prompts, API notes, pricing checks, login safety, comparisons, and evidence-aware next steps. For product access, use the official Lovart website.",
         "cta_explore": "Browse Lovart Guides",
-        "cta_pricing": "Check Pricing Guide"
+        "cta_pricing": "Check Pricing Guide",
+        "independent_notice_parts": [
+            "Lovart Info is an independent information site, not the official Lovart site. Official entry: ",
+            "lovart.ai",
+            "."
+        ]
     },
     "features": {
         "title": "Explore Core Lovart Features for Unprecedented Creativity",
@@ -182,26 +187,6 @@
             }
         ]
     },
-    "testimonials": {
-        "title": "Hear What Designers Say About Lovart",
-        "items": [
-            {
-                "quote": "\"Lovart has completely transformed my workflow. The AI suggestions are incredibly insightful, and the collaboration tools make working with clients a breeze. I'm producing higher quality work faster than ever thanks to Lovart!\"",
-                "author": "Alex V., Freelance Graphic Designer",
-                "role": "Lovart Pro User"
-            },
-            {
-                "quote": "\"As a UI/UX designer, Lovart's intuitive interface and vast asset library are game-changers. I can prototype and iterate so much faster. Lovart is now an indispensable part of my toolkit. Highly recommend Lovart for any designer!\"",
-                "author": "Sarah M., UI/UX Lead",
-                "role": "Lovart Team User"
-            },
-            {
-                "quote": "\"I was looking for a design tool that was both powerful and easy to learn. Lovart exceeded my expectations. The AI features help spark creativity, and I love how responsive the designs are. Lovart is fantastic!\"",
-                "author": "James P., Marketing Specialist",
-                "role": "Lovart Enthusiast"
-            }
-        ]
-    },
     "gallery": {
         "title": "Lovart in Action: Creative Showcase",
         "images": [
@@ -218,50 +203,10 @@
         "video_fallback": "Your browser does not support the video tag."
     },
     "pricing": {
-        "title": "Find the Perfect Lovart Plan for You",
-        "subtitle": "Whether you're just starting out or leading a design team, Lovart offers flexible pricing plans packed with features to elevate your creative output. Choose Lovart and start designing today!",
-        "plans": {
-            "starter": {
-                "name": "Starter Lovart",
-                "desc": "Perfect for individuals and hobbyists exploring Lovart.",
-                "price": "$19",
-                "period": "/month",
-                "features": [
-                    "Basic AI Design Tools by Lovart",
-                    "Limited Asset Library Access",
-                    "Standard Export Options",
-                    "Community Support via Lovart"
-                ],
-                "cta": "Choose Starter"
-            },
-            "pro": {
-                "tag": "MOST POPULAR",
-                "name": "Pro Lovart",
-                "desc": "Ideal for professional designers and freelancers using Lovart.",
-                "price": "$49",
-                "period": "/month",
-                "features": [
-                    "Advanced AI Design Suite by Lovart",
-                    "Full Asset Library Access",
-                    "Real-time Collaboration (Lovart Teams)",
-                    "Priority Support from Lovart",
-                    "All Export Options"
-                ],
-                "cta": "Choose Pro"
-            },
-            "team": {
-                "name": "Lovart for Teams",
-                "desc": "For agencies and design teams needing advanced Lovart collaboration.",
-                "price": "Contact Us",
-                "features": [
-                    "All Pro Lovart Features",
-                    "Multi-user Accounts & Management",
-                    "Dedicated Lovart Account Manager",
-                    "Custom Integrations & API Access"
-                ],
-                "cta": "Contact Sales"
-            }
-        }
+        "title": "Check Lovart Pricing on the Official Site",
+        "subtitle": "Plan prices, inclusions, and billing terms are set by Lovart and can change. Lovart Info does not publish plan prices here; use the official pricing page for current figures.",
+        "official_card_title": "View Official Pricing",
+        "official_card_desc": "Opens the official Lovart pricing page on lovart.ai in a new tab."
     },
     "faq": {
         "title": "Frequently Asked Questions About Lovart",
@@ -409,9 +354,9 @@
         }
     },
     "cta_section": {
-        "title": "Ready to Revolutionize Your Design Process with Lovart?",
-        "subtitle": "Join thousands of creators who are already building their best work with Lovart. Experience the future of design, today.",
-        "cta_trial": "Start Your Free Lovart Trial",
+        "title": "Looking for the Official Lovart Site?",
+        "subtitle": "Lovart Info is an independent guide and is not affiliated with Lovart. For the product, plans, accounts, and billing, use the official website.",
+        "cta_official": "View Official Lovart",
         "cta_explore": "Explore Lovart Features",
         "cta_developers": "Developers Guide"
     },
