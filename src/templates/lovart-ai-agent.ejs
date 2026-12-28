@@ -180,7 +180,7 @@ const hasEsExample = lang === 'es' && !!(page.ui && page.ui.agent_example_title)
                 <div class="grid md:grid-cols-3 gap-5">
                     <a href="<%= link('/lovart-free') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_1_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_1_desc %></p></a>
                     <a href="<%= link('/lovart-developer-options#github') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_2_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_2_desc %></p></a>
-                    <a href="<%= link('/lovart-api-documentation') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_3_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_3_desc %></p></a>
+                    <a href="<%= link('/lovart-api') %>" class="block bg-white rounded-xl p-5 border border-neutral/10"><h3 class="font-bold mb-2"><%= ui.free_card_3_title %></h3><p class="text-sm text-neutral"><%= ui.free_card_3_desc %></p></a>
                 </div>
             </div>
         </section>
@@ -193,7 +193,7 @@ const hasEsExample = lang === 'es' && !!(page.ui && page.ui.agent_example_title)
                     <table class="min-w-full bg-white text-left text-sm">
                         <thead class="bg-neutral-light"><tr><th class="px-6 py-4"><%= ui.skill_col_1 %></th><th class="px-6 py-4"><%= ui.skill_col_2 %></th><th class="px-6 py-4"><%= ui.skill_col_3 %></th></tr></thead>
                         <tbody class="divide-y divide-neutral/10">
-                            <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_1_claim %></td><td class="px-6 py-4 text-amber-700 font-semibold"><%= ui.skill_row_1_label %></td><td class="px-6 py-4"><%= ui.skill_row_1_before %><a href="<%= link('/lovart-api-documentation#skill-api') %>" class="text-primary font-semibold"><%= ui.skill_row_1_link %></a><%= ui.skill_row_1_after %></td></tr>
+                            <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_1_claim %></td><td class="px-6 py-4 text-amber-700 font-semibold"><%= ui.skill_row_1_label %></td><td class="px-6 py-4"><%= ui.skill_row_1_before %><a href="<%= link('/lovart-api') %>" class="text-primary font-semibold"><%= ui.skill_row_1_link %></a><%= ui.skill_row_1_after %></td></tr>
                             <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_2_claim %></td><td class="px-6 py-4 text-orange-700 font-semibold"><%= ui.skill_row_2_label %></td><td class="px-6 py-4"><%= ui.skill_row_2_after %></td></tr>
                             <tr><td class="px-6 py-4 font-medium"><%= ui.skill_row_3_claim %></td><td class="px-6 py-4 text-red-700 font-semibold"><%= ui.skill_row_3_label %></td><td class="px-6 py-4"><%= ui.skill_row_3_after %></td></tr>
                         </tbody>
